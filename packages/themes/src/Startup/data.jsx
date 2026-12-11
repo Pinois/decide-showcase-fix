@@ -39,13 +39,12 @@ import Gim from './assets/gim.png';
 import Hastiere from './assets/hastiere.png';
 import Icedd from './assets/icedd.png';
 import Uliege from './assets/uliege.png';
-import LoterieNationale from './assets/loterie-nationale.png';
+// Version française compacte (symbole au-dessus du texte), lisible en petit.
+import LoterieNationale from './assets/partners/loterie-nationale-fr.png';
 
 import GroupeOne from './assets/partners/groupe-one.webp';
-import ClimateVoices from './assets/partners/climate-voices.svg';
 import ZeroWasteBelgium from './assets/partners/zero-waste-belgium.svg';
 import Association21 from './assets/partners/association-21.png';
-import InstitutEcoConseil from './assets/partners/institut-eco-conseil.png';
 import ServiceCitoyen from './assets/partners/service-citoyen.jpg';
 import Bruxeo from './assets/partners/bruxeo.svg';
 import Condorcet from './assets/partners/condorcet.png';
@@ -859,60 +858,31 @@ export default {
     ]
   },
   partners: {
-    title: 'Des entreprises et structures qui <span class="hl">passent à l\'action</span>',
+    title: 'Communes, hautes écoles, mutuelles, entreprises : ils ont <span class="hl">embarqué leurs équipes</span>',
+    // Ligne principale : 8 logos fixes.
     partners: [
-      {
-        name: 'Codef',
-        logo: Codef,
-        url: 'https://www.codef.be/',
-      },
-      {
-        name: 'Loterie Nationale',
-        logo: LoterieNationale,
-        url: 'https://www.loterie-nationale.be/',
-      },
-      {
-        name: 'Engie',
-        logo: Engie,
-        url: 'https://www.engie.be/',
-      },
-      {
-        name: 'Gim',
-        logo: Gim,
-        url: 'https://www.gim.be/',
-      },
-      {
-        name: 'Hastière',
-        logo: Hastiere,
-        url: 'https://www.hastiere.be/',
-      },
-      {
-        name: 'Icedd',
-        logo: Icedd,
-        url: 'https://www.icedd.be/',
-      },
-      {
-        name: 'Uliege',
-        logo: Uliege,
-        url: 'https://www.uliege.be/',
-      },
-    ],
-  },
-  partnersSecondary: {
-    partners: [
+      { name: 'Engie', logo: Engie, url: 'https://www.engie.be/' },
+      { name: 'Loterie Nationale', logo: LoterieNationale, url: 'https://www.loterie-nationale.be/' },
+      { name: 'Partenamut', logo: Partenamut, url: 'https://www.partenamut.be/' },
+      { name: 'ULiège Green Office', logo: Uliege, url: 'https://www.uliege.be/' },
+      { name: 'HELHa', logo: Helha, url: 'https://www.helha.be/' },
+      { name: 'Hastière', logo: Hastiere, url: 'https://www.hastiere.be/' },
+      { name: 'Codef', logo: Codef, url: 'https://www.codef.be/' },
       { name: 'Groupe One', logo: GroupeOne, url: 'https://www.groupeone.be/' },
-      { name: 'Climate Voices', logo: ClimateVoices, url: 'https://www.climatevoices.eu/' },
-      { name: 'Zero Waste Belgium', logo: ZeroWasteBelgium, url: 'https://www.zerowastebelgium.org/' },
-      { name: 'Association 21', logo: Association21, url: 'https://www.associations21.org/' },
-      { name: 'Institut Eco-Conseil', logo: InstitutEcoConseil, url: 'https://www.eco-conseil.be/' },
-      { name: 'Service Citoyen', logo: ServiceCitoyen, url: 'https://www.service-citoyen.be/' },
-      { name: 'Bruxeo', logo: Bruxeo, url: 'https://www.bruxeo.be/' },
+    ],
+    // Autres clients : phrase discrète puis petite ligne fixe.
+    othersText: "Et une douzaine d'autres organisations en Belgique",
+    others: [
+      { name: 'HE2B', logo: He2b, url: 'https://www.he2b.be/' },
+      { name: 'MJ Verte', logo: MjVerte, url: 'https://www.mjverte.be/' },
       { name: 'Condorcet', logo: Condorcet, url: 'https://www.condorcet.be/' },
       { name: 'INBW', logo: Inbw, url: 'https://www.inbw.be/' },
-      { name: 'MJ Verte', logo: MjVerte, url: 'https://www.mjverte.be/' },
-      { name: 'Partenamut', logo: Partenamut, url: 'https://www.partenamut.be/' },
-      { name: 'HE2B', logo: He2b, url: 'https://www.he2b.be/' },
-      { name: 'HELHa', logo: Helha, url: 'https://www.helha.be/' },
+      { name: 'Icedd', logo: Icedd, url: 'https://www.icedd.be/' },
+      { name: 'Bruxeo', logo: Bruxeo, url: 'https://www.bruxeo.be/' },
+      { name: 'Gim', logo: Gim, url: 'https://www.gim.be/' },
+      { name: 'Service Citoyen', logo: ServiceCitoyen, url: 'https://www.service-citoyen.be/' },
+      { name: 'Zero Waste Belgium', logo: ZeroWasteBelgium, url: 'https://www.zerowastebelgium.org/' },
+      { name: 'Association 21', logo: Association21, url: 'https://www.associations21.org/' },
     ],
   },
 };
