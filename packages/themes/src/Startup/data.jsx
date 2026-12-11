@@ -39,13 +39,12 @@ import Gim from './assets/gim.png';
 import Hastiere from './assets/hastiere.png';
 import Icedd from './assets/icedd.png';
 import Uliege from './assets/uliege.png';
-import LoterieNationale from './assets/loterie-nationale.png';
+// Version française compacte (symbole au-dessus du texte), lisible en petit.
+import LoterieNationale from './assets/partners/loterie-nationale-fr.png';
 
 import GroupeOne from './assets/partners/groupe-one.webp';
-import ClimateVoices from './assets/partners/climate-voices.svg';
 import ZeroWasteBelgium from './assets/partners/zero-waste-belgium.svg';
 import Association21 from './assets/partners/association-21.png';
-import InstitutEcoConseil from './assets/partners/institut-eco-conseil.png';
 import ServiceCitoyen from './assets/partners/service-citoyen.jpg';
 import Bruxeo from './assets/partners/bruxeo.svg';
 import Condorcet from './assets/partners/condorcet.png';
@@ -55,11 +54,7 @@ import Partenamut from './assets/partners/partenamut.svg';
 import He2b from './assets/partners/he2b.svg';
 import Helha from './assets/partners/helha.svg';
 
-// Workshop images (téléchargées via scripts/download-workshop-images.sh)
-import WorkshopFresque from './assets/workshop-fresque.webp';
-import WorkshopNudge from './assets/workshop-nudge.webp';
-import WorkshopMobiliser from './assets/workshop-mobiliser.webp';
-import WorkshopNumerique from './assets/workshop-numerique.webp';
+// Photo du spectacle « Réchauffe l'ambiance, pas la planète » (public en salle).
 import WorkshopEvenements from './assets/rechauffe-ambiance.webp';
 
 // import Support from './assets/support.svg';
@@ -80,11 +75,11 @@ import Article5 from './assets/articles/article-5.jpg';
 import Article52x from './assets/articles/article-5@2x.jpg';
 
 import MarionPhoto from './assets/Decide 68.jpg';
-import ManonPhoto from './assets/Decide 79.jpg';
-import MariePhoto from './assets/Decide 89.jpg';
+import MariePhoto from './assets/Decide 79.jpg';
+import ManonPhoto from './assets/Decide 89.jpg';
 
 const heroImages = [
-  { src: Hero124, alt: "L'équipe de DEC!DE ASBL, trois fondatrices côte à côte" },
+  { src: Hero124, alt: "L'équipe de DEC!DE, trois formatrices côte à côte" },
   { src: Hero140, alt: 'Atelier Jeu de la Ficelle : deux participantes étudient une carte autour de la table' },
   { src: Hero154, alt: 'Participante attentive durant un atelier collaboratif DEC!DE' },
   { src: Hero176, alt: 'Formatrice DEC!DE animant une session au tableau devant un groupe' },
@@ -92,7 +87,7 @@ const heroImages = [
   { src: Hero46, alt: 'Trois collaboratrices en séance de travail autour d’un ordinateur portable' },
   { src: Hero47, alt: 'Préparation d’atelier : prise de notes manuscrites concentrée' },
   { src: Hero48, alt: 'Animatrice DEC!DE en échange convivial autour d’une table de travail' },
-  { src: Hero94, alt: 'Portrait noir et blanc d’une co-fondatrice de DEC!DE ASBL' },
+  { src: Hero94, alt: 'Portrait noir et blanc d’une co-fondatrice de DEC!DE' },
   { src: Hero110, alt: 'Portrait posé d’une membre de l’équipe DEC!DE en costume bleu' },
   { src: Hero117, alt: 'Portrait en noir et blanc d’une co-fondatrice de DEC!DE en lumière naturelle' },
   { src: Hero139, alt: 'Lecture attentive d’une fiche d’atelier durant une session DEC!DE' },
@@ -144,7 +139,9 @@ export default {
     ],
     actions: [
       {
-        label: 'Réservez un appel découverte (30 min)',
+        label: 'Réserver un appel découverte (30 min)',
+        // Libellé affiché entre 1024 et 1279 px, où la place manque.
+        shortLabel: 'Appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min',
         target: '_blank',
         rel: 'noopener noreferrer',
@@ -153,31 +150,27 @@ export default {
   },
   welcome: {
     title: {
-      __html: "Le coup de pouce dont l'écologie a <span class=\"hl\">besoin</span>",
+      __html: 'Le coup de pouce pour que vos collègues <span class="hl">embarquent</span>',
     },
     text: {
       __html:
-        "DEC!DE <b><span class=\"hl\">sensibilise et forme</span></b> les organisations aux enjeux environnementaux et les <b><span class=\"hl\">accompagne</span></b> dans l'intégration de la durabilité dans leur stratégie ainsi que dans la mise en place de dynamiques collectives pour mener à bien les projets de transition.",
+        "DEC!DE <b><span class=\"hl\">forme et accompagne</span></b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
     },
     actions: [
-      {
-        label: 'Télécharger notre brochure',
-        as: 'a',
-        href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        download: true,
-        variant: 'primary',
-      },
       {
         label: 'Réserver un appel découverte (30 min)',
         as: 'a',
         href: 'https://calendly.com/marion-decideetvous/30min',
         target: '_blank',
         rel: 'noopener noreferrer',
-        variant: 'default',
+        variant: 'accent',
       },
     ],
+    // Lien texte sous le bouton, vers la brochure PDF.
+    catalogue: {
+      label: 'Voir le catalogue 2025',
+      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
+    },
     images: heroImages,
     avatars: [
       {
@@ -195,16 +188,19 @@ export default {
     ],
   },
   services: {
-    title: 'Nos formations',
+    title: 'Votre plan durabilité est prêt. Et vos collègues&nbsp;?',
     subtitle: 'Sur mesure, dans votre organisation',
     text: {
-      __html: 'Des modules thématiques pratiques et immersifs pour comprendre et agir.<br/>D\'une introduction à une exploration approfondie.<br/>De 1h30 à deux journées.',
+      __html:
+        "Des ateliers de 1&nbsp;h&nbsp;30 à deux journées, animés dans vos locaux, de 6 à 25 personnes. On comprend d'abord, puis on décide ce qu'on fait lundi.",
     },
 
     services: [
       {
-        icon: WorkshopFresque,
+        icon: Hero157,
+        alt: "Trois participantes en réflexion collective autour de fiches d'atelier",
         title: 'La Fresque du Climat',
+        facts: 'Atelier · 3 h · 6 à 15 personnes',
         text: {
           __html: 'Comprendre les enjeux climatiques et leurs interconnexions',
         },
@@ -216,8 +212,10 @@ export default {
         },
       },
       {
-        icon: WorkshopNudge,
+        icon: Hero176,
+        alt: 'Formatrice DEC!DE animant une session au tableau devant un groupe',
         title: 'Nudge',
+        facts: "Formation · 1 h à 1 journée · jusqu'à 20 personnes",
         text: {
           __html: 'Introduction aux sciences comportementales et découverte du concept',
         },
@@ -228,8 +226,10 @@ export default {
         },
       },
       {
-        icon: WorkshopMobiliser,
+        icon: Hero140,
+        alt: 'Atelier Jeu de la Ficelle : deux participantes étudient une carte autour de la table',
         title: 'Mobiliser ses collègues',
+        facts: "Formation · 2 h · jusqu'à 20 personnes",
         text: {
           __html: 'Comprendre les fondamentaux de la conduite du changement pour réussir à mobiliser ses collègues autour des projets de durabilité',
         },
@@ -240,8 +240,11 @@ export default {
         },
       },
       {
-        icon: WorkshopNumerique,
+        icon: Hero46,
+        alt: "Trois participantes en séance de travail autour d'un ordinateur portable",
         title: 'Numérique',
+        // La fenêtre « En savoir plus » indique 3 h (la brochure : 2 h à 3 h).
+        facts: 'Atelier · 3 h · 6 à 15 personnes',
         text: {
           __html: 'Explorer l\'impact environnemental du numérique et de l\'IA',
         },
@@ -253,7 +256,11 @@ export default {
       },
       {
         icon: WorkshopEvenements,
+        alt: "Public assis dans une salle pendant le spectacle Réchauffe l'ambiance, pas la planète",
+        badge: 'Spectacle, avec Climate Voices',
+        featured: true,
         title: 'Réchauffe l\'ambiance, pas la planète',
+        facts: 'Spectacle · 50 min + atelier 1 h · 50 personnes',
         text: {
           __html: 'Un spectacle immersif et participatif qui déconstruit les idées reçues et traverse les questions du climat',
         },
@@ -267,14 +274,18 @@ export default {
       },
     ],
 
-    bottomText: 'Découvrez l\'ensemble de nos formations',
     cta: {
-      label: 'Télécharger notre brochure',
+      label: 'Demander un devis gratuit',
       as: 'a',
-      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
+      href: 'https://calendly.com/marion-decideetvous/30min',
       target: '_blank',
       rel: 'noopener noreferrer',
-      variant: 'primary',
+      variant: 'accent',
+    },
+    // Lien texte sous le bouton, vers la brochure PDF.
+    brochure: {
+      label: 'Télécharger notre brochure',
+      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
     },
     /* cta: {
        label: 'En savoir plus',
@@ -284,19 +295,20 @@ export default {
   },
   agenda: {
     title: 'Nos formations inter-entreprises',
-    subtitle: 'Trois thématiques, trois dates à Bruxelles',
+    heading: 'Prochaines sessions à Bruxelles',
     text: {
       __html:
-        "Trois formations sur trois thématiques différentes. Les formations inter-entreprises permettent de se former et s'outiller sur un sujet spécifique afin de passer à l'action, tout en rencontrant d'autres acteurs et en partageant ses défis et ses réussites.",
+        'Une journée à Bruxelles, 15 personnes maximum, avec des responsables RSE d\'autres organisations. On repart avec un plan et des contacts.',
     },
-    contactNote: 'Des questions sur ces formations ?',
-    contactLabel: 'Contactez Marie',
-    contactHref: 'mailto:marie@decideetvous.com',
+    // Lien par formation quand aucune date n'est à venir (mailto vers Marie).
+    notifyLabel: 'Me prévenir',
+    notifyEmail: 'marie@decideetvous.com',
+    contact: { label: 'Une question ?', name: 'Marie', email: 'marie@decideetvous.com' },
     sessions: [
       {
         title: 'Embarquez vos collègues dans la transition',
-        text:
-          "Embarquer ses collaborateurs, c'est le levier le plus puissant pour transformer durablement les pratiques. Cette formation associe apports théoriques et outils actionnables pour faire de votre stratégie durabilité une aventure humaine, fédératrice et enthousiasmante.",
+        summary:
+          'Des apports et des outils concrets pour faire de votre stratégie durabilité une aventure collective.',
         month: 'Septembre',
         year: '2026',
         days: '28 & 29',
@@ -305,8 +317,8 @@ export default {
       },
       {
         title: "Fresque de l'Entreprise Régénérative",
-        text:
-          "Et si votre entreprise devenait un acteur au service du vivant ? Cette fresque interactive vous plonge au cœur des interdépendances entre votre activité et les écosystèmes humains et naturels, puis construit avec vous un plan d'action concret pour amorcer une transformation durable.",
+        summary:
+          "Une fresque interactive pour relier votre activité au vivant et repartir avec un plan d'action.",
         month: 'Octobre',
         year: '2026',
         days: '20',
@@ -315,8 +327,8 @@ export default {
       },
       {
         title: 'Numérique & IA : la matérialité cachée',
-        text:
-          "Cette formation lève le voile sur les impacts invisibles du numérique et de l'IA, donne des repères chiffrés pour distinguer les vraies bonnes pratiques, et aide à bâtir un plan d'action sur mesure pour vos usages professionnels.",
+        summary:
+          "Les impacts invisibles du numérique et de l'IA, des repères chiffrés et un plan d'action pour vos usages.",
         month: 'Décembre',
         year: '2026',
         days: '3',
@@ -328,74 +340,64 @@ export default {
     sessionCtaHref: '#',
     info: {
       location: 'Village Partenaire (Bruxelles)',
-      capacity: 'Maximum 15 places',
-      audience: 'Chargés de projets durables et responsables RSE',
+      group: '15 personnes maximum',
+      places: '15 places',
     },
   },
   about: {
     title: 'Accompagner le changement dans votre structure',
     text: {
-      __html: "Notre équipe vous guide dans vos démarches RSE, ESG en mettant au centre l'humain et avec des outils concrets.",
+      __html:
+        "Une formation dure une journée. Un accompagnement dure de 2 à 12 mois, avec vos équipes, jusqu'à ce que les nouvelles pratiques tiennent sans nous.",
     },
-    
+
     services: [
       {
-        icon: Building,
-        title: "Accompagnement RSE / ESG",
-        description: "Diagnostic, stratégie et mise en œuvre de votre démarche RSE adaptée aux enjeux de votre entreprise.",
-        features: [
-          "Audit",
-          "Bilan Carbone",
-          "Analyse comportementale",
-          "Plan d'action",
-          "Suivi",
-          "Rapport"
-        ]
+        icon: UsersAlt,
+        title: 'Parcours green-team',
+        facts: '8 mois · 8 à 12 volontaires · 5 modules et 2 moments festifs',
+        description:
+          'Un groupe de volontaires de votre structure, accompagné pas à pas pour mener des projets durables et devenir autonome.',
+        features: ['Mobilisation', 'Formation', 'Projets pratiques', 'Suivi'],
       },
       {
         icon: Brain,
-        title: "Nudge",
-        description: "Mise en place de dispositifs nudge pour inciter un changement de comportement",
-        features: [
-          "Audit",
-          "Formation",
-          "Développement",
-          "Mise en place"
-        ]
+        title: 'Installation de nudges',
+        facts: '2 à 6 mois · avec un groupe de travail',
+        description: 'Mise en place de dispositifs nudge pour inciter un changement de comportement',
+        features: ['Audit', 'Formation', 'Développement', 'Mise en place'],
       },
       {
-        icon: UsersAlt,
-        title: "Dynamiques collectives",
-        description: "Formation et accompagnement à la création de dynamique collective",
-        features: [
-          "Mobilisation",
-          "Formation",
-          "Projets pratiques",
-          "Suivi"
-        ]
-      }
+        icon: Building,
+        title: 'Accompagnement RSE / ESG',
+        facts: '8 à 12 mois · diagnostic, action, valorisation',
+        description:
+          'Diagnostic, stratégie et mise en œuvre de votre démarche RSE adaptée aux enjeux de votre entreprise.',
+        features: ['Audit', 'Bilan Carbone', 'Analyse comportementale', "Plan d'action", 'Suivi', 'Rapport'],
+      },
     ],
-    
-    expertise: {
-      title: "Nos expertises",
-      items: [
-        "Des connaissances approfondies des enjeux de la durabilité",
-        "Une approche systémique basée sur les sciences comportementales",
+
+    method: {
+      title: 'Notre méthode, en trois étapes',
+      steps: [
+        { label: 'Diagnostic', text: 'bilan carbone et analyse comportementale.' },
+        { label: 'Action', text: "plan d'action et mise en œuvre d'un projet concret." },
+        { label: 'Valorisation', text: 'rapport ESG et communication de vos engagements.' },
       ],
-      highlightText: "Un accompagnement sur mesure ? C'est possible !",
       image: {
         src: NudgeImage,
         srcSet: `${NudgeImage} 1x, ${NudgeImage} 2x`,
-      }
+      },
     },
-    
+
+    ctaNote: 'Devis gratuit, sans engagement',
     cta: {
       label: 'Réserver un appel découverte (30 min)',
       as: 'a',
       href: 'https://calendly.com/marion-decideetvous/30min',
       target: '_blank',
       rel: 'noopener noreferrer',
-      variant: 'primary',
+      variant: 'accent',
     },
   },
   testimonials: {
@@ -424,7 +426,8 @@ export default {
   team: {
     title: 'Une équipe <span class="hl">engagée</span>',
     text: {
-      __html: "Trois profils complémentaires pour vous accompagner avec bienveillance et expertise.",
+      __html:
+        'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;nous.',
     },
     members: [
       {
@@ -436,29 +439,32 @@ export default {
         },
         linkedin: 'https://www.linkedin.com/in/marion-de-backer1618/',
         email: 'marion@decideetvous.com',
-        description: "Experte en nudge marketing et changements comportementaux, Marion accompagne les organisations dans leur transformation écologique avec des approches innovantes et participatives.",
+        description:
+          'Marion conçoit les nudges et les dispositifs qui font changer les comportements dans votre organisation. Éco-conseillère, spécialiste du nudge marketing.',
       },
       {
         name: 'Manon Berhin',
         position: 'Co-fondatrice, éco-conseillère',
         image: {
-          src: MariePhoto,
-          srcSet: `${MariePhoto} 1x, ${MariePhoto} 2x`,
+          src: ManonPhoto,
+          srcSet: `${ManonPhoto} 1x, ${ManonPhoto} 2x`,
         },
         linkedin: 'https://www.linkedin.com/in/manon-berhin-0aa82154/',
         email: 'manon@decideetvous.com',
-        description: "Après une carrière dans le secteur privé, Manon se réoriente vers l'éco-conseil. Elle apporte son expertise d'accompagnement humain et stratégique des transitions écologiques et organisationnelles, fondé sur l'analyse, la conception de solutions sur mesure et l'évolution des représentations et des modes de pensée.",
+        description:
+          "Manon construit le parcours d'accompagnement et fait évoluer les manières de voir dans vos équipes. Éco-conseillère, après une carrière dans le secteur privé.",
       },
       {
         name: 'Marie Debournoux',
         position: 'Ingénieure agronome',
         image: {
-          src: ManonPhoto,
-          srcSet: `${ManonPhoto} 1x, ${ManonPhoto} 2x`,
+          src: MariePhoto,
+          srcSet: `${MariePhoto} 1x, ${MariePhoto} 2x`,
         },
         linkedin: 'https://www.linkedin.com/in/marie-debournoux-96a441155/',
         email: 'marie@decideetvous.com',
-        description: "Spécialiste de l'accompagnement du changement, Marie combine expertise technique et approche pédagogique pour faciliter la transition écologique des organisations.",
+        description:
+          "Marie anime les formations et outille vos collègues pour conduire le changement. Ingénieure agronome, spécialiste de l'accompagnement du changement.",
       },
     ],
   },
@@ -640,20 +646,23 @@ export default {
   },
   contact: {
     cta: {
-      title: 'Passez à l\'action <span class="hl">maintenant</span>',
-      text: 'Transformez votre entreprise avec nos formations sur mesure en développement durable.',
-      features: [
-        'Expertise reconnue',
-        'Accompagnement personnalisé',
-        'Résultats mesurables'
-      ],
+      title: 'Un appel de 30 minutes pour savoir si on peut vous aider',
+      text: "Sans engagement. Si on n'est pas les bonnes personnes, on vous dira vers qui aller.",
+      features: ['Devis gratuit', 'Intervention sous 2 à 4 semaines', 'Partout en Belgique, dans vos locaux'],
       button: {
-        label: 'Réserver un appel',
+        label: 'Réserver un appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min'
-      }
+      },
+      // Personne qui mène l'appel découverte.
+      person: {
+        name: 'Marion De Backer',
+        label: 'Vous parlerez avec Marion',
+        role: 'Co-fondatrice, éco-conseillère',
+        photo: MarionPhoto,
+      },
     },
     mailer: {
-      title: 'Contactez-nous',
+      title: 'Écrivez-nous',
       cta: 'Envoyer',
       validationSchema: Yup.object({
         name: Yup.string()
@@ -728,7 +737,7 @@ export default {
   copyright: '© DEC!DE ASBL',
   newFooter: {
     logo: 'DEC!DE',
-    baseline: 'Formations durables pour des entreprises responsables',
+    baseline: 'Formations et accompagnements pour embarquer vos équipes dans la transition. Bruxelles, partout en Belgique.',
     socialLinks: [
       {
         icon: LinkedinAlt,
@@ -856,65 +865,45 @@ export default {
       },
       {
         question: 'Est-ce que vous intervenez partout en Belgique ?',
-        answer: 'Oui, nous intervenons dans toute la Belgique. Nos formations peuvent aussi se faire en distanciel selon vos besoins.'
-      }
+        answer: 'Oui, nous intervenons dans toute la Belgique, dans vos locaux.',
+      },
+      {
+        question: 'Comment se passe le premier contact ?',
+        answer:
+          'Un appel de 30 minutes avec Marion pour comprendre votre contexte. Vous recevez ensuite une proposition et un devis gratuit, sans engagement.',
+      },
+      {
+        question: 'Intervenez-vous en néerlandais ?',
+        answer: 'Oui, en partenariat avec des acteurs néerlandophones.',
+      },
     ]
   },
   partners: {
-    title: 'Des entreprises et structures qui <span class="hl">passent à l\'action</span>',
+    title: 'Communes, hautes écoles, mutuelles, entreprises : ils ont <span class="hl">embarqué leurs équipes</span>',
+    // Ligne principale : 8 logos fixes.
     partners: [
-      {
-        name: 'Codef',
-        logo: Codef,
-        url: 'https://www.codef.be/',
-      },
-      {
-        name: 'Loterie Nationale',
-        logo: LoterieNationale,
-        url: 'https://www.loterie-nationale.be/',
-      },
-      {
-        name: 'Engie',
-        logo: Engie,
-        url: 'https://www.engie.be/',
-      },
-      {
-        name: 'Gim',
-        logo: Gim,
-        url: 'https://www.gim.be/',
-      },
-      {
-        name: 'Hastière',
-        logo: Hastiere,
-        url: 'https://www.hastiere.be/',
-      },
-      {
-        name: 'Icedd',
-        logo: Icedd,
-        url: 'https://www.icedd.be/',
-      },
-      {
-        name: 'Uliege',
-        logo: Uliege,
-        url: 'https://www.uliege.be/',
-      },
-    ],
-  },
-  partnersSecondary: {
-    partners: [
+      { name: 'Engie', logo: Engie, url: 'https://www.engie.be/' },
+      { name: 'Loterie Nationale', logo: LoterieNationale, url: 'https://www.loterie-nationale.be/' },
+      { name: 'Partenamut', logo: Partenamut, url: 'https://www.partenamut.be/' },
+      { name: 'ULiège Green Office', logo: Uliege, url: 'https://www.uliege.be/' },
+      { name: 'HELHa', logo: Helha, url: 'https://www.helha.be/' },
+      { name: 'Hastière', logo: Hastiere, url: 'https://www.hastiere.be/' },
+      { name: 'Codef', logo: Codef, url: 'https://www.codef.be/' },
       { name: 'Groupe One', logo: GroupeOne, url: 'https://www.groupeone.be/' },
-      { name: 'Climate Voices', logo: ClimateVoices, url: 'https://www.climatevoices.eu/' },
-      { name: 'Zero Waste Belgium', logo: ZeroWasteBelgium, url: 'https://www.zerowastebelgium.org/' },
-      { name: 'Association 21', logo: Association21, url: 'https://www.associations21.org/' },
-      { name: 'Institut Eco-Conseil', logo: InstitutEcoConseil, url: 'https://www.eco-conseil.be/' },
-      { name: 'Service Citoyen', logo: ServiceCitoyen, url: 'https://www.service-citoyen.be/' },
-      { name: 'Bruxeo', logo: Bruxeo, url: 'https://www.bruxeo.be/' },
+    ],
+    // Autres clients : phrase discrète puis petite ligne fixe.
+    othersText: "Et une douzaine d'autres organisations en Belgique",
+    others: [
+      { name: 'HE2B', logo: He2b, url: 'https://www.he2b.be/' },
+      { name: 'MJ Verte', logo: MjVerte, url: 'https://www.mjverte.be/' },
       { name: 'Condorcet', logo: Condorcet, url: 'https://www.condorcet.be/' },
       { name: 'INBW', logo: Inbw, url: 'https://www.inbw.be/' },
-      { name: 'MJ Verte', logo: MjVerte, url: 'https://www.mjverte.be/' },
-      { name: 'Partenamut', logo: Partenamut, url: 'https://www.partenamut.be/' },
-      { name: 'HE2B', logo: He2b, url: 'https://www.he2b.be/' },
-      { name: 'HELHa', logo: Helha, url: 'https://www.helha.be/' },
+      { name: 'Icedd', logo: Icedd, url: 'https://www.icedd.be/' },
+      { name: 'Bruxeo', logo: Bruxeo, url: 'https://www.bruxeo.be/' },
+      { name: 'Gim', logo: Gim, url: 'https://www.gim.be/' },
+      { name: 'Service Citoyen', logo: ServiceCitoyen, url: 'https://www.service-citoyen.be/' },
+      { name: 'Zero Waste Belgium', logo: ZeroWasteBelgium, url: 'https://www.zerowastebelgium.org/' },
+      { name: 'Association 21', logo: Association21, url: 'https://www.associations21.org/' },
     ],
   },
 };

@@ -111,7 +111,7 @@ function Index({ description, lang, meta, title, url, image }) {
         {JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          name: 'DEC!DE ASBL',
+          name: 'DEC!DE',
           description: metaDescription,
           url: siteUrl,
           logo: `${siteUrl}/icon.png`,

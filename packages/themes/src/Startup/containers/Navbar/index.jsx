@@ -4,18 +4,38 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-scroll';
 import { smoothLinkProps } from '@pagerland/common/src/utils';
 
-import Container from '@pagerland/common/src/components/Container';
 import Box from '@pagerland/common/src/components/Box';
 import List from '@pagerland/common/src/components/List';
 import Button from '@pagerland/common/src/components/Button';
 import NavbarWrapper from '@pagerland/common/src/components/Navbar';
 
 import { track } from '@pagerland/common/src/utils/track';
+import ArrowRight from '@pagerland/icons/src/line/ArrowRight';
+import Envelope from '@pagerland/icons/src/line/Envelope';
+import Phone from '@pagerland/icons/src/line/Phone';
 
 import LanderPagerLogo from '../../components/Logo';
 
 import data from '../../data';
-import { LogoWrapper, MobileWrapper, NavbarLink, ToggleButton, Wrapper } from './styled.components';
+import {
+  BurgerSlot,
+  DesktopMenu,
+  LogoWrapper,
+  LongLabel,
+  MobileContact,
+  MobileFoot,
+  MobileLink,
+  MobileLinks,
+  MobilePanel,
+  MobileSocials,
+  MobileTop,
+  NavContainer,
+  NavbarLink,
+  NavRow,
+  ShortLabel,
+  ToggleButton,
+  Wrapper,
+} from './styled.components';
 import { zIndex } from '../../styles';
 
 const Navbar = ({
@@ -33,6 +53,8 @@ const Navbar = ({
   Logo,
   links,
   actions,
+  contact,
+  socialLinks,
 }) => {
   const [hiddenOnHero, setHiddenOnHero] = useState(true);
 
@@ -61,50 +83,114 @@ const Navbar = ({
           ))}
         </List>
       )}
-      {actions && (
-        <Box {...ActionsWrapperProps}>
-          {actions.map(({ label, ...link }, i) => (
-            <Button
-              {...ActionProps}
-              {...link}
-              key={i}
-              onClick={(e) => {
-                if (link.href && link.href.includes('calendly.com')) {
-                  track('cta_calendly_click', { source: 'navbar' });
-                }
-                if (onClick) onClick(e);
-              }}
-            >
-              {label}
-            </Button>
+      {actions && <Box {...ActionsWrapperProps}>{renderActions(onClick)}</Box>}
+    </>
+  );
+
+  const renderActions = (onClick, { long = false } = {}) =>
+    actions.map(({ label, shortLabel, ...link }, i) => (
+      <Button
+        {...ActionProps}
+        {...link}
+        key={i}
+        onClick={(e) => {
+          if (link.href && link.href.includes('calendly.com')) {
+            track('cta_calendly_click', { source: 'navbar' });
+          }
+          if (onClick) onClick(e);
+        }}
+      >
+        {shortLabel && !long ? (
+          <>
+            <LongLabel>{label}</LongLabel>
+            <ShortLabel>{shortLabel}</ShortLabel>
+          </>
+        ) : (
+          label
+        )}
+      </Button>
+    ));
+
+  // Panneau plein écran sous 1024 px (piste 1 de docs/menu-mobile-idees.html) :
+  // logo en haut, grands liens alignés à gauche, bouton et contacts en bas.
+  const mobileMenu = (onToggle, isOpen, onClose) => (
+    <>
+      <MobileTop>
+        {Logo && (
+          <LogoWrapper {...LogoProps} ml={0} mr={0} onClick={onClose}>
+            <Logo />
+          </LogoWrapper>
+        )}
+        <ToggleButton isActive={isOpen} toggleButton={onToggle} {...MobileMenuToggleProps} />
+      </MobileTop>
+      {links && (
+        <MobileLinks>
+          {links.map(({ label, ...link }, i) => (
+            <li key={i}>
+              <MobileLink {...LinkProps} onClick={onClose} {...link}>
+                {label}
+                <ArrowRight width={28} height={28} aria-hidden="true" />
+              </MobileLink>
+            </li>
           ))}
-        </Box>
+        </MobileLinks>
       )}
+      <MobileFoot>
+        {actions && renderActions(onClose, { long: true })}
+        <div>
+          {contact && (
+            <MobileContact>
+              {contact.email && (
+                <a href={`mailto:${contact.email}`}>
+                  <Envelope width={20} height={20} aria-hidden="true" />
+                  {contact.email}
+                </a>
+              )}
+              {contact.phone && (
+                <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>
+                  <Phone width={20} height={20} aria-hidden="true" />
+                  {contact.phone}
+                </a>
+              )}
+            </MobileContact>
+          )}
+          {socialLinks && (
+            <MobileSocials>
+              {socialLinks.map(({ icon: Icon, href, title }) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={title}>
+                  <Icon width={20} height={20} />
+                </a>
+              ))}
+            </MobileSocials>
+          )}
+        </div>
+      </MobileFoot>
     </>
   );
 
   return (
     <NavbarWrapper
       rwdMenu={({ onToggle, isOpen, onClose }) => (
-        <MobileWrapper isActive={isOpen} {...MobileMenuProps}>
-          <ToggleButton isActive={isOpen} toggleButton={onToggle} {...MobileMenuToggleProps} />
-          {menu(onClose)}
-        </MobileWrapper>
+        <MobilePanel isActive={isOpen} {...MobileMenuProps}>
+          {mobileMenu(onToggle, isOpen, onClose)}
+        </MobilePanel>
       )}
     >
       {({ onToggle, isOpen, onClose }) => (
         <Wrapper {...WrapperProps} hiddenOnHero={hiddenOnHero}>
-          <Container {...ContainerProps}>
-            <Box flexBox alignItems="center">
+          <NavContainer {...ContainerProps}>
+            <NavRow>
               {Logo && (
                 <LogoWrapper {...LogoProps}>
                   <Logo />
                 </LogoWrapper>
               )}
-              <Box {...MenuItemsListProps}>{menu(onClose)}</Box>
-              <ToggleButton isActive={isOpen} toggleButton={onToggle} {...ToggleButtonProps} />
-            </Box>
-          </Container>
+              <DesktopMenu {...MenuItemsListProps}>{menu(onClose)}</DesktopMenu>
+              <BurgerSlot>
+                <ToggleButton isActive={isOpen} toggleButton={onToggle} {...ToggleButtonProps} />
+              </BurgerSlot>
+            </NavRow>
+          </NavContainer>
         </Wrapper>
       )}
     </NavbarWrapper>
@@ -182,6 +268,7 @@ Navbar.propTypes = {
       as: PropTypes.elementType,
       to: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
       label: PropTypes.node.isRequired,
+      shortLabel: PropTypes.node,
     }),
   ),
 };
@@ -192,15 +279,12 @@ Navbar.defaultProps = {
   },
   ContainerProps: {
     py: 3,
-  },
-  MenuItemsListProps: {
-    display: {
-      _: 'none',
-      lg: 'flex',
+    px: {
+      _: 3,
+      md: 4,
     },
-    alignItems: 'center',
-    width: '100%',
   },
+  MenuItemsListProps: {},
   LogoProps: {
     as: Link,
     to: '',
@@ -263,15 +347,9 @@ Navbar.defaultProps = {
     position: 'absolute',
     right: 3,
     color: 'gray.0',
-    display: {
-      lg: 'none',
-    },
   },
   MobileMenuProps: {
-    display: {
-      _: 'flex',
-      lg: 'none',
-    },
+    display: 'flex',
     position: 'fixed',
     backgroundColor: 'gray.7',
     left: 0,
@@ -279,20 +357,17 @@ Navbar.defaultProps = {
     bottom: 0,
     right: 0,
     zIndex: zIndex.menuNav,
-    alignItems: 'center',
-    justifyContent: 'center',
     flexDirection: 'column',
   },
   MobileMenuToggleProps: {
     buttonWidth: 24,
     color: 'primary',
-    position: 'absolute',
-    right: 3,
-    top: 3,
   },
   Logo: LanderPagerLogo,
   links: data.navbar.links,
   actions: data.navbar.actions,
+  contact: data.newFooter.contact,
+  socialLinks: data.newFooter.socialLinks,
 };
 
 export default Navbar;

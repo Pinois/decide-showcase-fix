@@ -270,7 +270,8 @@ const Footer = (props) => {
 
       {/* Bandeau Conseil d'Administration */}
       {administration && administration.members && administration.members.length > 0 && (
-        <Box {...AdminBannerProps}>
+        // Ancre visée par le lien de la section Équipe ; la marge évite la barre fixe.
+        <Box {...AdminBannerProps} id="conseil-administration" style={{ scrollMarginTop: 96 }}>
           <Typography {...AdminBannerTitleProps}>
             {administration.title || "Conseil d'administration"}
           </Typography>
