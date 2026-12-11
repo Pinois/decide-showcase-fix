@@ -10,7 +10,7 @@ import Container from '@pagerland/common/src/components/Container';
 import { base } from '@pagerland/common/src/utils';
 
 import Typography from '../../components/Typography';
-import { transition } from '../../styles';
+import { colors, transition } from '../../styles';
 
 export const Wrapper = styled(Box)`
   transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -166,5 +166,132 @@ export const BurgerSlot = styled.div`
 export const MobilePanel = styled(MobileWrapper)`
   ${desktop} {
     display: none;
+  }
+`;
+
+/*
+ * Panneau hamburger (sous 1024 px) : piste 1 de docs/menu-mobile-idees.html.
+ */
+const tablet = '@media (min-width: 600px)';
+
+export const MobileTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+
+  ${tablet} {
+    padding: 24px 48px;
+  }
+`;
+
+export const MobileLinks = styled.ul`
+  margin: 16px 0 0;
+  padding: 0 24px;
+  list-style: none;
+
+  ${tablet} {
+    margin-top: 40px;
+    padding: 0 48px;
+  }
+`;
+
+export const MobileLink = styled(NavbarLink)`
+  && {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 14px 0;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: ${colors.primary};
+    border-bottom: 1px solid ${colors.gray[5]};
+    cursor: pointer;
+  }
+
+  &&.active {
+    color: ${colors.accent};
+  }
+
+  svg {
+    flex: none;
+    fill: ${colors.accent};
+  }
+
+  ${tablet} {
+    && {
+      padding: 18px 0;
+      font-size: 44px;
+    }
+  }
+`;
+
+export const MobileFoot = styled.div`
+  display: grid;
+  gap: 20px;
+  margin-top: auto;
+  padding: 32px 24px;
+
+  > a {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  > div {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  ${tablet} {
+    padding: 40px 48px 48px;
+
+    > a {
+      font-size: 17px;
+    }
+  }
+`;
+
+export const MobileContact = styled.div`
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: ${colors.primary};
+    text-decoration: none;
+  }
+
+  svg {
+    flex: none;
+    fill: ${colors.primary};
+  }
+`;
+
+export const MobileSocials = styled.div`
+  display: flex;
+  gap: 12px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid ${colors.primary};
+    border-radius: 50%;
+    color: ${colors.primary};
+  }
+
+  svg {
+    fill: ${colors.primary};
   }
 `;
