@@ -429,8 +429,11 @@ export default {
   team: {
     title: 'Une équipe <span class="hl">engagée</span>',
     text: {
-      __html: "Trois profils complémentaires pour vous accompagner avec bienveillance et expertise.",
+      __html:
+        'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;elles.',
     },
+    asblNote: "DEC!DE est une ASBL : pas d'actionnaires, un conseil d'administration bénévole.",
+    asblLink: { label: "Voir le conseil d'administration", href: '#conseil-administration' },
     members: [
       {
         name: 'Marion De Backer',
@@ -441,7 +444,8 @@ export default {
         },
         linkedin: 'https://www.linkedin.com/in/marion-de-backer1618/',
         email: 'marion@decideetvous.com',
-        description: "Experte en nudge marketing et changements comportementaux, Marion accompagne les organisations dans leur transformation écologique avec des approches innovantes et participatives.",
+        description:
+          'Marion conçoit les nudges et les dispositifs qui font changer les comportements dans votre organisation. Éco-conseillère, spécialiste du nudge marketing.',
       },
       {
         name: 'Manon Berhin',
@@ -452,7 +456,8 @@ export default {
         },
         linkedin: 'https://www.linkedin.com/in/manon-berhin-0aa82154/',
         email: 'manon@decideetvous.com',
-        description: "Après une carrière dans le secteur privé, Manon se réoriente vers l'éco-conseil. Elle apporte son expertise d'accompagnement humain et stratégique des transitions écologiques et organisationnelles, fondé sur l'analyse, la conception de solutions sur mesure et l'évolution des représentations et des modes de pensée.",
+        description:
+          "Manon construit le parcours d'accompagnement et fait évoluer les manières de voir dans vos équipes. Éco-conseillère, après une carrière dans le secteur privé.",
       },
       {
         name: 'Marie Debournoux',
@@ -463,7 +468,8 @@ export default {
         },
         linkedin: 'https://www.linkedin.com/in/marie-debournoux-96a441155/',
         email: 'marie@decideetvous.com',
-        description: "Spécialiste de l'accompagnement du changement, Marie combine expertise technique et approche pédagogique pour faciliter la transition écologique des organisations.",
+        description:
+          "Marie anime les formations et outille vos collègues pour conduire le changement. Ingénieure agronome, spécialiste de l'accompagnement du changement.",
       },
     ],
   },
