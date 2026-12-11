@@ -350,60 +350,50 @@ export default {
   about: {
     title: 'Accompagner le changement dans votre structure',
     text: {
-      __html: "Notre équipe vous guide dans vos démarches RSE, ESG en mettant au centre l'humain et avec des outils concrets.",
+      __html:
+        "Une formation dure une journée. Un accompagnement dure de 2 à 12 mois, avec vos équipes, jusqu'à ce que les nouvelles pratiques tiennent sans nous.",
     },
-    
+
     services: [
       {
-        icon: Building,
-        title: "Accompagnement RSE / ESG",
-        description: "Diagnostic, stratégie et mise en œuvre de votre démarche RSE adaptée aux enjeux de votre entreprise.",
-        features: [
-          "Audit",
-          "Bilan Carbone",
-          "Analyse comportementale",
-          "Plan d'action",
-          "Suivi",
-          "Rapport"
-        ]
+        icon: UsersAlt,
+        title: 'Parcours green-team',
+        facts: '8 mois · 8 à 12 volontaires · 5 modules et 2 moments festifs',
+        description:
+          'Un groupe de volontaires de votre structure, accompagné pas à pas pour mener des projets durables et devenir autonome.',
+        features: ['Mobilisation', 'Formation', 'Projets pratiques', 'Suivi'],
       },
       {
         icon: Brain,
-        title: "Nudge",
-        description: "Mise en place de dispositifs nudge pour inciter un changement de comportement",
-        features: [
-          "Audit",
-          "Formation",
-          "Développement",
-          "Mise en place"
-        ]
+        title: 'Installation de nudges',
+        facts: '2 à 6 mois · avec un groupe de travail',
+        description: 'Mise en place de dispositifs nudge pour inciter un changement de comportement',
+        features: ['Audit', 'Formation', 'Développement', 'Mise en place'],
       },
       {
-        icon: UsersAlt,
-        title: "Dynamiques collectives",
-        description: "Formation et accompagnement à la création de dynamique collective",
-        features: [
-          "Mobilisation",
-          "Formation",
-          "Projets pratiques",
-          "Suivi"
-        ]
-      }
+        icon: Building,
+        title: 'Accompagnement RSE / ESG',
+        facts: '8 à 12 mois · diagnostic, action, valorisation',
+        description:
+          'Diagnostic, stratégie et mise en œuvre de votre démarche RSE adaptée aux enjeux de votre entreprise.',
+        features: ['Audit', 'Bilan Carbone', 'Analyse comportementale', "Plan d'action", 'Suivi', 'Rapport'],
+      },
     ],
-    
-    expertise: {
-      title: "Nos expertises",
-      items: [
-        "Des connaissances approfondies des enjeux de la durabilité",
-        "Une approche systémique basée sur les sciences comportementales",
+
+    method: {
+      title: 'Notre méthode, en trois étapes',
+      steps: [
+        { label: 'Diagnostic', text: 'bilan carbone et analyse comportementale.' },
+        { label: 'Action', text: "plan d'action et mise en œuvre d'un projet concret." },
+        { label: 'Valorisation', text: 'rapport ESG et communication de vos engagements.' },
       ],
-      highlightText: "Un accompagnement sur mesure ? C'est possible !",
       image: {
         src: NudgeImage,
         srcSet: `${NudgeImage} 1x, ${NudgeImage} 2x`,
-      }
+      },
     },
-    
+
+    ctaNote: 'Devis gratuit, sans engagement',
     cta: {
       label: 'Réserver un appel découverte (30 min)',
       as: 'a',

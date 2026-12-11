@@ -9,9 +9,6 @@ import Container from '@pagerland/common/src/components/Container';
 import Grid from '@pagerland/common/src/components/Grid';
 import Button from '@pagerland/common/src/components/Button';
 
-import Check from '@pagerland/icons/src/line/Check';
-import Lightbulb from '@pagerland/icons/src/line/Lightbulb';
-
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
@@ -107,58 +104,63 @@ const Tags = styled.ul`
   }
 `;
 
-const ExpertiseRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 16px;
+// Ligne de faits sous le titre (même style que les cartes formations).
+const CardFacts = styled.p`
+  margin: 0 0 16px;
+  font-size: 14px;
   color: ${colors.gray[1]};
-  font-size: 18px;
-  line-height: 1.6;
 `;
 
-const ExpertiseCheckCircle = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.92, colors.primary)};
+const MethodList = styled.ol`
+  /* Centrée sous le titre sur mobile et tablette, alignée à gauche sur ordinateur. */
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
 
-  svg {
-    fill: ${colors.primary};
+  @media (min-width: 1170px) {
+    margin: 0;
+  }
+
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    counter-increment: step;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+    color: ${colors.gray[1]};
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  li::before {
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    color: ${colors.primary};
+    background-color: ${transparentize(0.8, colors.accent)};
+  }
+
+  b {
+    color: ${colors.primary};
   }
 `;
 
-const HighlightCallout = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 32px;
-  padding: 20px 24px;
-  background-color: ${transparentize(0.92, colors.accent)};
-  border-radius: 24px;
-  color: ${colors.primary};
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-`;
-
-const HighlightIconCircle = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.78, colors.accent)};
-
-  svg {
-    fill: ${colors.accent};
-  }
+const CtaNote = styled.p`
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: ${colors.gray[1]};
 `;
 
 const About = ({
@@ -166,8 +168,9 @@ const About = ({
   title,
   text,
   services,
-  expertise,
+  method,
   cta,
+  ctaNote,
   WrapperProps,
   ContainerProps,
   CaptionProps,
@@ -178,7 +181,6 @@ const About = ({
   ExpertiseCaptionProps,
   ExpertiseImageProps,
   ExpertiseImageWrapperProps,
-  ExpertiseItemProps,
   CtaProps,
 }) => (
   <Box name={name} {...WrapperProps}>
@@ -204,6 +206,17 @@ const About = ({
                 </CardIcon>
               )}
               <CardTitle>{service.title}</CardTitle>
+              {service.facts && (
+                <CardFacts>
+                  {/* Chaque fait reste sur une ligne, seul le séparateur peut couper. */}
+                  {service.facts.split(' · ').map((fact, i) => (
+                    <React.Fragment key={fact}>
+                      {i > 0 && ' · '}
+                      <span style={{ whiteSpace: 'nowrap' }}>{fact}</span>
+                    </React.Fragment>
+                  ))}
+                </CardFacts>
+              )}
               <CardText>{service.description}</CardText>
               <Tags>
                 {service.features.map((feature) => (
@@ -217,28 +230,19 @@ const About = ({
 
       <Grid {...ExpertiseContainerProps} className="animate-fade-in-up">
         <Box {...ExpertiseCaptionProps}>
-          <Typography {...TitleProps}>{expertise.title}</Typography>
-          <Box>
-            {expertise.items && expertise.items.map((item, index) => (
-              <ExpertiseRow key={index}>
-                <ExpertiseCheckCircle>
-                  <Check width={16} height={16} />
-                </ExpertiseCheckCircle>
-                <span>{item}</span>
-              </ExpertiseRow>
+          <Typography {...TitleProps}>{method.title}</Typography>
+          <MethodList>
+            {method.steps.map((step) => (
+              <li key={step.label}>
+                <span>
+                  <b>{step.label}</b> : {step.text}
+                </span>
+              </li>
             ))}
-          </Box>
-          {expertise.highlightText && (
-            <HighlightCallout>
-              <HighlightIconCircle>
-                <Lightbulb width={20} height={20} />
-              </HighlightIconCircle>
-              <span>{expertise.highlightText}</span>
-            </HighlightCallout>
-          )}
+          </MethodList>
         </Box>
         <Box {...ExpertiseImageWrapperProps}>
-          <RoundedImage {...ExpertiseImageProps} {...expertise.image} />
+          <RoundedImage {...ExpertiseImageProps} {...method.image} alt="" />
         </Box>
       </Grid>
 
@@ -254,6 +258,7 @@ const About = ({
         >
           {cta.label}
         </Button>
+        {ctaNote && <CtaNote>{ctaNote}</CtaNote>}
       </Box>
     </Container>
   </Box>
@@ -311,6 +316,8 @@ About.defaultProps = {
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
+    maxWidth: 720,
+    mx: 'auto',
     mb: 4,
   },
   ServicesGridProps: {
@@ -322,16 +329,6 @@ About.defaultProps = {
     gridGap: '32px',
     mb: '120px',
     alignItems: 'stretch',
-  },
-  ExpertiseItemProps: {
-    variant: 'body1',
-    color: 'gray.1',
-    mb: 2,
-    textAlign: {
-      _: 'center',
-      lg: 'left',
-    },
-    lineHeight: 1.6,
   },
   ExpertiseContainerProps: {
     gridTemplateColumns: {
