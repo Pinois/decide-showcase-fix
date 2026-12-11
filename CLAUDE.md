@@ -177,7 +177,7 @@ Events actuellement émis (suit l'évolution si tu ajoutes/retires) :
 | `faq_open` | `{ question: <texte> }` | FAQ (ouverture uniquement, pas fermeture) |
 | `partner_click` | `{ partner: <nom>, list: 'main' \| 'secondary' }` | Partners (chaque logo, les 2 lignes) |
 | `agenda_session_click` | `{ month, year }` | Agenda (CTA session) |
-| `mailto_click` | `{ source, address }` | Agenda (mailto Marie) |
+| `mailto_click` | `{ source: 'agenda' \| 'agenda_notify', address }` | Agenda (mailto Marie, et « Me prévenir des prochaines dates » quand aucune session n'est à venir) |
 
 **Règles** :
 - Pas de PII dans les props (pas d'email/nom utilisateur). Umami est cookieless, ne casse pas ça.

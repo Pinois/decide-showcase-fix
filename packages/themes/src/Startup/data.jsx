@@ -296,9 +296,13 @@ export default {
   agenda: {
     title: 'Nos formations inter-entreprises',
     subtitle: 'Trois thématiques, trois dates à Bruxelles',
+    // Sous-titre et bouton affichés quand aucune session n'est à venir.
+    subtitleNoDates: 'Trois thématiques, à Bruxelles, prochaines dates à venir',
+    notifyLabel: 'Me prévenir des prochaines dates',
+    notifyEmail: 'marie@decideetvous.com',
     text: {
       __html:
-        "Trois formations sur trois thématiques différentes. Les formations inter-entreprises permettent de se former et s'outiller sur un sujet spécifique afin de passer à l'action, tout en rencontrant d'autres acteurs et en partageant ses défis et ses réussites.",
+        'Une journée à Bruxelles, 15 personnes maximum, avec des responsables RSE d\'autres organisations. On repart avec un plan et des contacts.',
     },
     contactNote: 'Des questions sur ces formations ?',
     contactLabel: 'Contactez Marie',
@@ -339,7 +343,7 @@ export default {
     sessionCtaHref: '#',
     info: {
       location: 'Village Partenaire (Bruxelles)',
-      capacity: 'Maximum 15 places',
+      capacity: '15 places maximum',
       audience: 'Chargés de projets durables et responsables RSE',
     },
   },

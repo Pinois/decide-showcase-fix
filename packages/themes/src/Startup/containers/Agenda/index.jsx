@@ -1,21 +1,21 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import { transparentize } from 'polished';
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
+import { transparentize } from "polished";
 
-import Box from '@pagerland/common/src/components/Box';
-import Typography from '@pagerland/common/src/components/Typography';
-import Container from '@pagerland/common/src/components/Container';
+import Box from "@pagerland/common/src/components/Box";
+import Typography from "@pagerland/common/src/components/Typography";
+import Container from "@pagerland/common/src/components/Container";
 
-import MapPin from '@pagerland/icons/src/line/MapPin';
-import UsersAlt from '@pagerland/icons/src/line/UsersAlt';
-import FocusTarget from '@pagerland/icons/src/line/FocusTarget';
+import MapPin from "@pagerland/icons/src/line/MapPin";
+import UsersAlt from "@pagerland/icons/src/line/UsersAlt";
+import FocusTarget from "@pagerland/icons/src/line/FocusTarget";
 
-import { track } from '@pagerland/common/src/utils/track';
+import { track } from "@pagerland/common/src/utils/track";
 
-import data from '../../data';
-import { breakpoints, colors } from '../../styles';
-import Background from '../Pricing/Background';
+import data from "../../data";
+import { breakpoints, colors } from "../../styles";
+import Background from "../Pricing/Background";
 
 // Le fond partagé (Pricing, Team) démarre 250 px au-dessus de la section :
 // avec overflow hidden, le haut de la vague était coupé net. Ici on le cale
@@ -182,10 +182,29 @@ const CardFooter = styled.a`
   }
 `;
 
+const HeaderSoon = styled.div`
+  font-size: 15px;
+  font-weight: 700;
+  color: ${colors.accent};
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+`;
+
+const isUpcoming = (session) => {
+  if (!session.endDate) return true;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(session.endDate) >= today;
+};
+
 const Agenda = ({
   name,
   title,
   subtitle,
+  subtitleNoDates,
+  notifyLabel,
+  notifyEmail,
   text,
   sessions,
   sessionCtaLabel,
@@ -199,113 +218,144 @@ const Agenda = ({
   CaptionProps,
   TitleProps,
   TextProps,
-}) => (
-  <Box name={name} {...WrapperProps}>
-    <AgendaBackground />
-    <Container {...ContainerProps}>
-      <Box {...CaptionProps} className="animate-fade-in-up">
-        <Typography {...TitleProps} dangerouslySetInnerHTML={{ __html: title }} />
-        {subtitle && <Subtitle>{subtitle}</Subtitle>}
-        <Typography {...TextProps} dangerouslySetInnerHTML={text} />
-      </Box>
+}) => {
+  const upcoming = sessions.filter(isUpcoming);
+  // Aucune date à venir : on montre les thématiques sans date, avec un
+  // bouton pour être prévenu des prochaines sessions.
+  const noDates = upcoming.length === 0;
+  const cards = noDates ? sessions : upcoming;
 
-      <Box
-        display="flex"
-        flexWrap="wrap"
-        justifyContent="center"
-        style={{ gap: '28px' }}
-      >
-        {sessions
-          .filter((session) => {
-            if (!session.endDate) return true;
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            return new Date(session.endDate) >= today;
-          })
-          .map((session, index) => (
-          <SessionCard
-            key={index}
-            className={`animate-fade-in-up animate-delay-${index + 1}`}
-            width={{ _: '100%', md: 320, lg: 340 }}
-          >
-            <CardHeader>
-              <HeaderDays>
-                {session.days} {session.month}
-              </HeaderDays>
-              <HeaderYear>{session.year}</HeaderYear>
-            </CardHeader>
+  return (
+    <Box name={name} {...WrapperProps}>
+      <AgendaBackground />
+      <Container {...ContainerProps}>
+        <Box {...CaptionProps} className="animate-fade-in-up">
+          <Typography
+            {...TitleProps}
+            dangerouslySetInnerHTML={{ __html: title }}
+          />
+          {subtitle && (
+            <Subtitle>
+              {noDates && subtitleNoDates ? subtitleNoDates : subtitle}
+            </Subtitle>
+          )}
+          <Typography {...TextProps} dangerouslySetInnerHTML={text} />
+        </Box>
 
-            <CardBody>
-              <FormationTitle>{session.title}</FormationTitle>
-              <FormationText>{session.text}</FormationText>
+        <Box
+          display="flex"
+          flexWrap="wrap"
+          justifyContent="center"
+          style={{ gap: "28px" }}
+        >
+          {cards.map((session, index) => (
+            <SessionCard
+              key={index}
+              className={`animate-fade-in-up animate-delay-${index + 1}`}
+              width={{ _: "100%", md: 320, lg: 340 }}
+            >
+              <CardHeader>
+                {noDates ? (
+                  <HeaderSoon>Dates à venir</HeaderSoon>
+                ) : (
+                  <>
+                    <HeaderDays>
+                      {session.days} {session.month}
+                    </HeaderDays>
+                    <HeaderYear>{session.year}</HeaderYear>
+                  </>
+                )}
+              </CardHeader>
 
-              <InfoLine>
-                <InfoIconWrap>
-                  <MapPin width={16} height={16} />
-                </InfoIconWrap>
-                <InfoText variant="body2" color="gray.1">
-                  {info.location}
-                </InfoText>
-              </InfoLine>
+              <CardBody>
+                <FormationTitle>{session.title}</FormationTitle>
+                <FormationText>{session.text}</FormationText>
 
-              <InfoLine>
-                <InfoIconWrap>
-                  <UsersAlt width={16} height={16} />
-                </InfoIconWrap>
-                <InfoText variant="body2" color="gray.1">
-                  {info.capacity}
-                </InfoText>
-              </InfoLine>
+                <InfoLine>
+                  <InfoIconWrap>
+                    <MapPin width={16} height={16} />
+                  </InfoIconWrap>
+                  <InfoText variant="body2" color="gray.1">
+                    {info.location}
+                  </InfoText>
+                </InfoLine>
 
-              <InfoLine>
-                <InfoIconWrap>
-                  <FocusTarget width={16} height={16} />
-                </InfoIconWrap>
-                <InfoText variant="body2" color="gray.1">
-                  {info.audience}
-                </InfoText>
-              </InfoLine>
+                <InfoLine>
+                  <InfoIconWrap>
+                    <UsersAlt width={16} height={16} />
+                  </InfoIconWrap>
+                  <InfoText variant="body2" color="gray.1">
+                    {info.capacity}
+                  </InfoText>
+                </InfoLine>
 
-              <CardFooter
-                href={session.href || sessionCtaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track('agenda_session_click', {
-                    month: session.month,
-                    year: session.year,
-                  })
+                <InfoLine>
+                  <InfoIconWrap>
+                    <FocusTarget width={16} height={16} />
+                  </InfoIconWrap>
+                  <InfoText variant="body2" color="gray.1">
+                    {info.audience}
+                  </InfoText>
+                </InfoLine>
+
+                {noDates ? (
+                  <CardFooter
+                    href={`mailto:${notifyEmail}?subject=${encodeURIComponent(
+                      `Prochaines dates : ${session.title}`
+                    )}`}
+                    onClick={() =>
+                      track("mailto_click", {
+                        source: "agenda_notify",
+                        address: notifyEmail,
+                      })
+                    }
+                  >
+                    {notifyLabel}
+                    <span className="arrow">→</span>
+                  </CardFooter>
+                ) : (
+                  <CardFooter
+                    href={session.href || sessionCtaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      track("agenda_session_click", {
+                        month: session.month,
+                        year: session.year,
+                      })
+                    }
+                  >
+                    {sessionCtaLabel}
+                    <span className="arrow">→</span>
+                  </CardFooter>
+                )}
+              </CardBody>
+            </SessionCard>
+          ))}
+        </Box>
+
+        {contactHref && (
+          <ContactNote className="animate-fade-in-up animate-delay-4">
+            {contactNote}{" "}
+            <ContactLink
+              href={contactHref}
+              onClick={() => {
+                if (contactHref && contactHref.startsWith("mailto:")) {
+                  track("mailto_click", {
+                    source: "agenda",
+                    address: contactHref.replace("mailto:", "").split("?")[0],
+                  });
                 }
-              >
-                {sessionCtaLabel}
-                <span className="arrow">→</span>
-              </CardFooter>
-            </CardBody>
-          </SessionCard>
-        ))}
-      </Box>
-
-      {contactHref && (
-        <ContactNote className="animate-fade-in-up animate-delay-4">
-          {contactNote}{' '}
-          <ContactLink
-            href={contactHref}
-            onClick={() => {
-              if (contactHref && contactHref.startsWith('mailto:')) {
-                track('mailto_click', {
-                  source: 'agenda',
-                  address: contactHref.replace('mailto:', '').split('?')[0],
-                });
-              }
-            }}
-          >
-            {contactLabel} →
-          </ContactLink>
-        </ContactNote>
-      )}
-    </Container>
-  </Box>
-);
+              }}
+            >
+              {contactLabel} →
+            </ContactLink>
+          </ContactNote>
+        )}
+      </Container>
+    </Box>
+  );
+};
 
 Agenda.propTypes = {
   name: PropTypes.string.isRequired,
@@ -316,6 +366,9 @@ Agenda.propTypes = {
   TextProps: PropTypes.object,
   title: PropTypes.node,
   subtitle: PropTypes.string,
+  subtitleNoDates: PropTypes.string,
+  notifyLabel: PropTypes.string,
+  notifyEmail: PropTypes.string,
   text: PropTypes.node,
   sessions: PropTypes.arrayOf(
     PropTypes.shape({
@@ -352,26 +405,26 @@ Agenda.defaultProps = {
       md: 64,
       lg: 80,
     },
-    position: 'relative',
-    overflow: 'hidden',
+    position: "relative",
+    overflow: "hidden",
   },
   ContainerProps: {
-    textAlign: 'center',
+    textAlign: "center",
   },
   CaptionProps: {
     mb: 4,
     maxWidth: 720,
-    mx: 'auto',
+    mx: "auto",
   },
   TitleProps: {
-    as: 'h2',
-    variant: 'h2',
-    color: 'black',
+    as: "h2",
+    variant: "h2",
+    color: "black",
     mb: 1,
   },
   TextProps: {
-    variant: 'body1',
-    color: 'gray.1',
+    variant: "body1",
+    color: "gray.1",
     mb: 4,
     lineHeight: 1.6,
   },
