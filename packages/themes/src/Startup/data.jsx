@@ -145,6 +145,8 @@ export default {
     actions: [
       {
         label: 'Réservez un appel découverte (30 min)',
+        // Libellé affiché entre 1024 et 1279 px, où la place manque.
+        shortLabel: 'Appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min',
         target: '_blank',
         rel: 'noopener noreferrer',

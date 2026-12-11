@@ -6,6 +6,7 @@ import * as _ from 'lodash';
 import { HamburgerSpin } from 'react-animated-burgers';
 
 import Box from '@pagerland/common/src/components/Box';
+import Container from '@pagerland/common/src/components/Container';
 import { base } from '@pagerland/common/src/utils';
 
 import Typography from '../../components/Typography';
@@ -67,4 +68,103 @@ export const MobileWrapper = styled(Box)`
       visibility: visible;
       transform: scale(1);
     `}
+`;
+
+/*
+ * Menu complet dès 1024 px (au lieu de 1170) : trois zones, logo à gauche,
+ * liens centrés, bouton à droite. Sous 1024 px, le hamburger prend le relais.
+ */
+const desktop = '@media (min-width: 1024px)';
+const compact = '@media (min-width: 1024px) and (max-width: 1279px)';
+
+// Barre plus large que le contenu des sections : jusqu'à 1440 px à toute
+// largeur (le Container commun plafonne à 960 px entre 768 et 1169 px).
+export const NavContainer = styled(Container)`
+  && {
+    max-width: 1440px;
+  }
+`;
+
+export const NavRow = styled(Box)`
+  display: flex;
+  align-items: center;
+
+  ${desktop} {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 24px;
+
+    > :first-child {
+      justify-self: start;
+    }
+  }
+`;
+
+export const DesktopMenu = styled.div`
+  display: none;
+
+  ${desktop} {
+    /* Les liens et le bouton deviennent les colonnes 2 et 3 de NavRow. */
+    display: contents;
+
+    > ul {
+      flex-direction: row;
+      justify-self: center;
+      gap: 40px;
+      margin: 0;
+    }
+
+    > ul a {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    > div {
+      justify-self: end;
+      margin: 0;
+    }
+
+    > div a {
+      white-space: nowrap;
+    }
+  }
+
+  ${compact} {
+    > ul {
+      gap: 20px;
+    }
+
+    > ul a {
+      font-size: 15px;
+    }
+  }
+`;
+
+export const LongLabel = styled.span`
+  ${compact} {
+    display: none;
+  }
+`;
+
+export const ShortLabel = styled.span`
+  display: none;
+
+  ${compact} {
+    display: inline;
+  }
+`;
+
+export const BurgerSlot = styled.div`
+  /* Transparent pour la mise en page : le bouton reste aligné comme avant. */
+  display: contents;
+
+  ${desktop} {
+    display: none;
+  }
+`;
+
+export const MobilePanel = styled(MobileWrapper)`
+  ${desktop} {
+    display: none;
+  }
 `;

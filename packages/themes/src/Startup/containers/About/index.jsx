@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { transparentize, darken } from 'polished';
+import { transparentize } from 'polished';
 
 import Box from '@pagerland/common/src/components/Box';
 import Typography from '@pagerland/common/src/components/Typography';
@@ -20,53 +20,90 @@ import { RoundedImage } from './styled.components';
 
 import Background from './Background';
 
-const ServiceCardStyled = styled(Box)`
+// Cartes claires numérotées (piste A de docs/about-idees.html).
+const ServiceCard = styled.article`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 40px 32px 32px;
+  text-align: left;
+  background-color: white;
+  border: 1px solid ${colors.gray[5]};
+  border-radius: 32px;
+  box-shadow: 0 8px 24px ${transparentize(0.94, colors.primary)};
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
     transform: translateY(-6px);
-    box-shadow: 0 18px 40px ${transparentize(0.78, colors.primary)};
+    box-shadow: 0 18px 40px ${transparentize(0.88, colors.primary)};
+  }
+
+  @media (max-width: 450px) {
+    padding: 32px 24px 24px;
   }
 `;
 
-const IconCircle = styled.div`
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.82, '#ffffff')};
+const CardNumber = styled.span`
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: ${colors.accent};
+`;
+
+const CardIcon = styled.span`
+  position: absolute;
+  top: 40px;
+  right: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
-
-  svg {
-    fill: ${darken(0.28, colors.secondary)};
-  }
-`;
-
-const FeatureRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  text-align: left;
-  color: white;
-  font-size: 18px;
-  line-height: 1.5;
-`;
-
-const CheckCircle = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background-color: ${transparentize(0.82, '#ffffff')};
+  background-color: ${transparentize(0.65, colors.secondary)};
 
   svg {
     fill: ${colors.primary};
+  }
+
+  @media (max-width: 450px) {
+    top: 32px;
+    right: 24px;
+  }
+`;
+
+const CardTitle = styled.h3`
+  margin: 20px 0 8px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: ${colors.primary};
+`;
+
+const CardText = styled.p`
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: ${colors.gray[1]};
+`;
+
+const Tags = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid ${colors.gray[5]};
+
+  li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: ${colors.primary};
+    background-color: ${transparentize(0.86, colors.accent)};
   }
 `;
 
@@ -137,10 +174,6 @@ const About = ({
   TitleProps,
   TextProps,
   ServicesGridProps,
-  ServiceCardProps,
-  ServiceTitleProps,
-  ServiceDescriptionProps,
-  ServiceFeatureProps,
   ExpertiseContainerProps,
   ExpertiseCaptionProps,
   ExpertiseImageProps,
@@ -160,29 +193,24 @@ const About = ({
         {services.map((service, key) => {
           const Icon = service.icon;
           return (
-            <ServiceCardStyled
-              {...ServiceCardProps}
+            <ServiceCard
               key={key}
               className={`animate-fade-in-up animate-delay-${key + 1}`}
             >
-              <Box minHeight={{ _: 'auto', md: 290 }}>
-                <IconCircle>
-                  {Icon && <Icon width={28} height={28} />}
-                </IconCircle>
-                <Typography {...ServiceTitleProps}>{service.title}</Typography>
-                <Typography {...ServiceDescriptionProps}>{service.description}</Typography>
-              </Box>
-              <Box mt={3}>
-                {service.features.map((feature, index) => (
-                  <FeatureRow key={index}>
-                    <CheckCircle>
-                      <Check width={14} height={14} />
-                    </CheckCircle>
-                    <span>{feature}</span>
-                  </FeatureRow>
+              <CardNumber>{String(key + 1).padStart(2, '0')}</CardNumber>
+              {Icon && (
+                <CardIcon>
+                  <Icon width={24} height={24} />
+                </CardIcon>
+              )}
+              <CardTitle>{service.title}</CardTitle>
+              <CardText>{service.description}</CardText>
+              <Tags>
+                {service.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
                 ))}
-              </Box>
-            </ServiceCardStyled>
+              </Tags>
+            </ServiceCard>
           );
         })}
       </Grid>
@@ -294,40 +322,6 @@ About.defaultProps = {
     gridGap: '32px',
     mb: '120px',
     alignItems: 'stretch',
-  },
-  ServiceCardProps: {
-    textAlign: 'center',
-    p: {
-      _: 24,
-      md: 5,
-    },
-    borderRadius: {
-      _: 'large',
-      md: 'xxxLarge',
-    },
-    backgroundColor: 'secondary',
-    boxShadow: 'secondary',
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
-  },
-  ServiceTitleProps: {
-    as: 'h3',
-    variant: 'h3',
-    color: 'white',
-    mb: 3,
-  },
-  ServiceDescriptionProps: {
-    variant: 'body1',
-    color: 'gray.6',
-    mb: 3,
-    lineHeight: 1.6,
-  },
-  ServiceFeatureProps: {
-    variant: 'body2',
-    color: 'white',
-    mb: 2,
-    textAlign: 'left',
   },
   ExpertiseItemProps: {
     variant: 'body1',

@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-scroll';
 import { smoothLinkProps } from '@pagerland/common/src/utils';
 
-import Container from '@pagerland/common/src/components/Container';
 import Box from '@pagerland/common/src/components/Box';
 import List from '@pagerland/common/src/components/List';
 import Button from '@pagerland/common/src/components/Button';
@@ -15,7 +14,19 @@ import { track } from '@pagerland/common/src/utils/track';
 import LanderPagerLogo from '../../components/Logo';
 
 import data from '../../data';
-import { LogoWrapper, MobileWrapper, NavbarLink, ToggleButton, Wrapper } from './styled.components';
+import {
+  BurgerSlot,
+  DesktopMenu,
+  LogoWrapper,
+  LongLabel,
+  MobilePanel,
+  NavContainer,
+  NavbarLink,
+  NavRow,
+  ShortLabel,
+  ToggleButton,
+  Wrapper,
+} from './styled.components';
 import { zIndex } from '../../styles';
 
 const Navbar = ({
@@ -63,7 +74,7 @@ const Navbar = ({
       )}
       {actions && (
         <Box {...ActionsWrapperProps}>
-          {actions.map(({ label, ...link }, i) => (
+          {actions.map(({ label, shortLabel, ...link }, i) => (
             <Button
               {...ActionProps}
               {...link}
@@ -75,7 +86,14 @@ const Navbar = ({
                 if (onClick) onClick(e);
               }}
             >
-              {label}
+              {shortLabel ? (
+                <>
+                  <LongLabel>{label}</LongLabel>
+                  <ShortLabel>{shortLabel}</ShortLabel>
+                </>
+              ) : (
+                label
+              )}
             </Button>
           ))}
         </Box>
@@ -86,25 +104,27 @@ const Navbar = ({
   return (
     <NavbarWrapper
       rwdMenu={({ onToggle, isOpen, onClose }) => (
-        <MobileWrapper isActive={isOpen} {...MobileMenuProps}>
+        <MobilePanel isActive={isOpen} {...MobileMenuProps}>
           <ToggleButton isActive={isOpen} toggleButton={onToggle} {...MobileMenuToggleProps} />
           {menu(onClose)}
-        </MobileWrapper>
+        </MobilePanel>
       )}
     >
       {({ onToggle, isOpen, onClose }) => (
         <Wrapper {...WrapperProps} hiddenOnHero={hiddenOnHero}>
-          <Container {...ContainerProps}>
-            <Box flexBox alignItems="center">
+          <NavContainer {...ContainerProps}>
+            <NavRow>
               {Logo && (
                 <LogoWrapper {...LogoProps}>
                   <Logo />
                 </LogoWrapper>
               )}
-              <Box {...MenuItemsListProps}>{menu(onClose)}</Box>
-              <ToggleButton isActive={isOpen} toggleButton={onToggle} {...ToggleButtonProps} />
-            </Box>
-          </Container>
+              <DesktopMenu {...MenuItemsListProps}>{menu(onClose)}</DesktopMenu>
+              <BurgerSlot>
+                <ToggleButton isActive={isOpen} toggleButton={onToggle} {...ToggleButtonProps} />
+              </BurgerSlot>
+            </NavRow>
+          </NavContainer>
         </Wrapper>
       )}
     </NavbarWrapper>
@@ -182,6 +202,7 @@ Navbar.propTypes = {
       as: PropTypes.elementType,
       to: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
       label: PropTypes.node.isRequired,
+      shortLabel: PropTypes.node,
     }),
   ),
 };
@@ -192,15 +213,12 @@ Navbar.defaultProps = {
   },
   ContainerProps: {
     py: 3,
-  },
-  MenuItemsListProps: {
-    display: {
-      _: 'none',
-      lg: 'flex',
+    px: {
+      _: 3,
+      md: 4,
     },
-    alignItems: 'center',
-    width: '100%',
   },
+  MenuItemsListProps: {},
   LogoProps: {
     as: Link,
     to: '',
@@ -263,15 +281,9 @@ Navbar.defaultProps = {
     position: 'absolute',
     right: 3,
     color: 'gray.0',
-    display: {
-      lg: 'none',
-    },
   },
   MobileMenuProps: {
-    display: {
-      _: 'flex',
-      lg: 'none',
-    },
+    display: 'flex',
     position: 'fixed',
     backgroundColor: 'gray.7',
     left: 0,
