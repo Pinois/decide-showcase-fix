@@ -400,7 +400,7 @@ export default {
       href: 'https://calendly.com/marion-decideetvous/30min',
       target: '_blank',
       rel: 'noopener noreferrer',
-      variant: 'primary',
+      variant: 'accent',
     },
   },
   testimonials: {

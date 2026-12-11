@@ -13,7 +13,6 @@ import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
 import { colors } from '../../styles';
-import { RoundedImage } from './styled.components';
 
 import Background from './Background';
 
@@ -111,56 +110,89 @@ const CardFacts = styled.p`
   color: ${colors.gray[1]};
 `;
 
-const MethodList = styled.ol`
-  /* Centrée sous le titre sur mobile et tablette, alignée à gauche sur ordinateur. */
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
+// Bloc méthode (piste 4) : photo d'équipe en fond sous un voile bleu nuit dense,
+// pour garder le texte blanc lisible quelle que soit la zone de la photo.
+const MethodBlock = styled.div`
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  margin: 96px 0 40px;
+  padding: 48px 24px;
+  border-radius: 32px;
+  text-align: center;
+  color: white;
+  background: ${colors.primary} url(${(props) => props.$image}) center / cover no-repeat;
 
-  @media (min-width: 1170px) {
-    margin: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: ${transparentize(0.12, colors.primary)};
   }
 
+  @media (min-width: 768px) {
+    padding: 80px 64px;
+  }
+`;
+
+const MethodTitle = styled.h2`
+  margin: 0 0 40px;
+  font-size: 28px;
+  line-height: 1.3;
+  color: white;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+    margin-bottom: 56px;
+  }
+`;
+
+const MethodSteps = styled.ol`
+  display: grid;
+  gap: 28px;
+  margin: 0 0 48px;
+  padding: 0;
   list-style: none;
-  counter-reset: step;
+  text-align: left;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+  }
 
   li {
-    counter-increment: step;
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 20px;
-    color: ${colors.gray[1]};
-    font-size: 18px;
-    line-height: 1.6;
-    text-align: left;
+    padding-top: 20px;
+    border-top: 2px solid ${transparentize(0.75, 'white')};
   }
 
-  li::before {
-    content: counter(step);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 15px;
+  .num {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 40px;
     font-weight: 700;
-    color: ${colors.primary};
-    background-color: ${transparentize(0.8, colors.accent)};
+    line-height: 1;
+    color: ${colors.accent};
   }
 
-  b {
-    color: ${colors.primary};
+  h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: white;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: ${transparentize(0.12, 'white')};
   }
 `;
 
 const CtaNote = styled.p`
   margin: 12px 0 0;
   font-size: 14px;
-  color: ${colors.gray[1]};
+  color: ${transparentize(0.2, 'white')};
 `;
 
 const About = ({
@@ -177,10 +209,6 @@ const About = ({
   TitleProps,
   TextProps,
   ServicesGridProps,
-  ExpertiseContainerProps,
-  ExpertiseCaptionProps,
-  ExpertiseImageProps,
-  ExpertiseImageWrapperProps,
   CtaProps,
 }) => (
   <Box name={name} {...WrapperProps}>
@@ -228,25 +256,17 @@ const About = ({
         })}
       </Grid>
 
-      <Grid {...ExpertiseContainerProps} className="animate-fade-in-up">
-        <Box {...ExpertiseCaptionProps}>
-          <Typography {...TitleProps}>{method.title}</Typography>
-          <MethodList>
-            {method.steps.map((step) => (
-              <li key={step.label}>
-                <span>
-                  <b>{step.label}</b> : {step.text}
-                </span>
-              </li>
-            ))}
-          </MethodList>
-        </Box>
-        <Box {...ExpertiseImageWrapperProps}>
-          <RoundedImage {...ExpertiseImageProps} {...method.image} alt="" />
-        </Box>
-      </Grid>
-
-      <Box textAlign="center" mt="80px" mb="40px">
+      <MethodBlock $image={method.image && method.image.src} className="animate-fade-in-up">
+        <MethodTitle>{method.title}</MethodTitle>
+        <MethodSteps>
+          {method.steps.map((step, i) => (
+            <li key={step.label}>
+              <span className="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{step.label}</h3>
+              <p>{step.text.charAt(0).toUpperCase() + step.text.slice(1)}</p>
+            </li>
+          ))}
+        </MethodSteps>
         <Button
           {...CtaProps}
           {...cta}
@@ -259,7 +279,7 @@ const About = ({
           {cta.label}
         </Button>
         {ctaNote && <CtaNote>{ctaNote}</CtaNote>}
-      </Box>
+      </MethodBlock>
     </Container>
   </Box>
 );
@@ -327,36 +347,12 @@ About.defaultProps = {
       lg: 'repeat(3, 1fr)',
     },
     gridGap: '32px',
-    mb: '120px',
+    mb: 0,
     alignItems: 'stretch',
-  },
-  ExpertiseContainerProps: {
-    gridTemplateColumns: {
-      _: '1fr',
-      lg: '1fr 1fr',
-    },
-    gridGap: '48px',
-    alignItems: 'center',
-    mt: '80px',
-    mb: '40px',
-  },
-  ExpertiseCaptionProps: {
-    textAlign: {
-      _: 'center',
-      lg: 'left',
-    },
-  },
-  ExpertiseImageWrapperProps: {
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  ExpertiseImageProps: {
-    maxWidth: '100%',
-    width: '100%',
   },
   CtaProps: {
     as: 'a',
-    variant: 'primary',
+    variant: 'accent',
   },
   ...data.about,
 };
