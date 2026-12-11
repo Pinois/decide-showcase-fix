@@ -54,11 +54,7 @@ import Partenamut from './assets/partners/partenamut.svg';
 import He2b from './assets/partners/he2b.svg';
 import Helha from './assets/partners/helha.svg';
 
-// Workshop images (téléchargées via scripts/download-workshop-images.sh)
-import WorkshopFresque from './assets/workshop-fresque.webp';
-import WorkshopNudge from './assets/workshop-nudge.webp';
-import WorkshopMobiliser from './assets/workshop-mobiliser.webp';
-import WorkshopNumerique from './assets/workshop-numerique.webp';
+// Photo du spectacle « Réchauffe l'ambiance, pas la planète » (public en salle).
 import WorkshopEvenements from './assets/rechauffe-ambiance.webp';
 
 // import Support from './assets/support.svg';
@@ -195,13 +191,16 @@ export default {
     title: 'Votre plan durabilité est prêt. Et vos collègues&nbsp;?',
     subtitle: 'Sur mesure, dans votre organisation',
     text: {
-      __html: 'Des modules thématiques pratiques et immersifs pour comprendre et agir.<br/>D\'une introduction à une exploration approfondie.<br/>De 1h30 à deux journées.',
+      __html:
+        "Des ateliers de 1&nbsp;h&nbsp;30 à deux journées, animés dans vos locaux, de 6 à 25 personnes. On comprend d'abord, puis on décide ce qu'on fait lundi.",
     },
 
     services: [
       {
-        icon: WorkshopFresque,
+        icon: Hero157,
+        alt: "Trois participantes en réflexion collective autour de fiches d'atelier",
         title: 'La Fresque du Climat',
+        facts: 'Atelier · 3 h · 6 à 15 personnes',
         text: {
           __html: 'Comprendre les enjeux climatiques et leurs interconnexions',
         },
@@ -213,8 +212,10 @@ export default {
         },
       },
       {
-        icon: WorkshopNudge,
+        icon: Hero176,
+        alt: 'Formatrice DEC!DE animant une session au tableau devant un groupe',
         title: 'Nudge',
+        facts: "Formation · 1 h à 1 journée · jusqu'à 20 personnes",
         text: {
           __html: 'Introduction aux sciences comportementales et découverte du concept',
         },
@@ -225,8 +226,10 @@ export default {
         },
       },
       {
-        icon: WorkshopMobiliser,
+        icon: Hero140,
+        alt: 'Atelier Jeu de la Ficelle : deux participantes étudient une carte autour de la table',
         title: 'Mobiliser ses collègues',
+        facts: "Formation · 2 h · jusqu'à 20 personnes",
         text: {
           __html: 'Comprendre les fondamentaux de la conduite du changement pour réussir à mobiliser ses collègues autour des projets de durabilité',
         },
@@ -237,8 +240,11 @@ export default {
         },
       },
       {
-        icon: WorkshopNumerique,
+        icon: Hero46,
+        alt: "Trois participantes en séance de travail autour d'un ordinateur portable",
         title: 'Numérique',
+        // La fenêtre « En savoir plus » indique 3 h (la brochure : 2 h à 3 h).
+        facts: 'Atelier · 3 h · 6 à 15 personnes',
         text: {
           __html: 'Explorer l\'impact environnemental du numérique et de l\'IA',
         },
@@ -250,7 +256,11 @@ export default {
       },
       {
         icon: WorkshopEvenements,
+        alt: "Public assis dans une salle pendant le spectacle Réchauffe l'ambiance, pas la planète",
+        badge: 'Spectacle, avec Climate Voices',
+        featured: true,
         title: 'Réchauffe l\'ambiance, pas la planète',
+        facts: 'Spectacle · 50 min + atelier 1 h · 50 personnes',
         text: {
           __html: 'Un spectacle immersif et participatif qui déconstruit les idées reçues et traverse les questions du climat',
         },
@@ -264,14 +274,18 @@ export default {
       },
     ],
 
-    bottomText: 'Découvrez l\'ensemble de nos formations',
     cta: {
-      label: 'Télécharger notre brochure',
+      label: 'Demander un devis gratuit',
       as: 'a',
-      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
+      href: 'https://calendly.com/marion-decideetvous/30min',
       target: '_blank',
       rel: 'noopener noreferrer',
-      variant: 'primary',
+      variant: 'accent',
+    },
+    // Lien texte sous le bouton, vers la brochure PDF.
+    brochure: {
+      label: 'Télécharger notre brochure',
+      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
     },
     /* cta: {
        label: 'En savoir plus',

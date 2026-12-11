@@ -168,7 +168,7 @@ Events actuellement émis (suit l'évolution si tu ajoutes/retires) :
 
 | Event | Props | Émis depuis |
 |---|---|---|
-| `cta_calendly_click` | `{ source: 'navbar' \| 'hero' \| 'about_cta' \| 'contact_cta' }` | Navbar, Welcome, About, Contact |
+| `cta_calendly_click` | `{ source: 'navbar' \| 'hero' \| 'services_cta' \| 'about_cta' \| 'contact_cta' }` | Navbar, Welcome, Services (CTA devis), About, Contact |
 | `brochure_download` | `{ source: 'hero' \| 'services_cta' \| 'service_modal', formation? }` | Welcome, Services (CTA + modal) |
 | `contact_form_submit` | `{ status: 'success' \| 'error' }` | `data.jsx > mailer.onSubmit` |
 | `contact_copy` | `{ field: 'email' \| 'phone' }` | Footer (`handleCopy`) |

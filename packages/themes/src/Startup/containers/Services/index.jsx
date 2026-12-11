@@ -18,7 +18,47 @@ import data from '../../data';
 import { colors } from '../../styles';
 import Background from '../About/Background';
 
-const ServiceImage = styled(Box)``;
+const ServiceImage = styled.img`
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+`;
+
+// Ligne de faits sous le titre : format, durée, taille du groupe.
+const CardFacts = styled.p`
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: ${colors.gray[1]};
+  text-align: center;
+`;
+
+const CardBadge = styled.span`
+  align-self: center;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: ${transparentize(0.8, colors.accent)};
+  color: ${colors.primary};
+  font-size: 13px;
+  font-weight: 700;
+`;
+
+// Lien texte sous le bouton de fin de section, vers la brochure PDF.
+const BrochureLink = styled.a`
+  display: table;
+  margin: 20px auto 0;
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: ${colors.primary};
+  text-decoration: none;
+  border-bottom: 2px solid ${transparentize(0.4, colors.accent)};
+
+  &:hover {
+    border-bottom-color: ${colors.accent};
+  }
+`;
 
 const ServiceCard = styled(Box)`
   background-color: white;
@@ -30,6 +70,14 @@ const ServiceCard = styled(Box)`
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
+
+  /* Carte mise en avant (spectacle) : fond et bord orange léger. */
+  ${(props) =>
+    props.$featured &&
+    `
+    background-color: ${transparentize(0.94, colors.accent)};
+    border-color: ${transparentize(0.5, colors.accent)};
+  `}
 
   &:hover {
     transform: translateY(-4px);
@@ -281,8 +329,8 @@ const Services = ({
   subtitle,
   text,
   cta,
+  brochure,
   services,
-  bottomText,
   WrapperProps,
   ContainerProps,
   CaptionProps,
@@ -290,11 +338,8 @@ const Services = ({
   TextProps,
   GridProps,
   ServiceItemProps,
-  ServiceIconProps,
   ServiceTitleProps,
   ServiceTextProps,
-  ServiceDurationProps,
-  BottomTextProps,
   CtaProps,
 }) => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -340,6 +385,7 @@ const Services = ({
             <ServiceCard
               {...ServiceItemProps}
               key={key}
+              $featured={service.featured}
               className={`animate-fade-in-up animate-delay-${Math.min(key + 1, 5)}`}
               width={{ _: '100%', md: 'calc(50% - 16px)', lg: 'calc(33.333% - 22px)' }}
               onClick={() => openModal(key)}
@@ -352,17 +398,23 @@ const Services = ({
                 }
               }}
             >
-              <ServiceImage
-                {...ServiceIconProps}
-                backgroundImage={`url(${service.icon})`}
-                backgroundSize="cover"
-                backgroundPosition="center"
-                backgroundRepeat="no-repeat"
-              />
+              <ServiceImage src={service.icon} alt={service.alt || ''} loading="lazy" />
               <Box px="40px" pt="40px" pb="40px" display="flex" flexDirection="column" flex={1}>
+                {service.badge && <CardBadge>{service.badge}</CardBadge>}
                 <Typography {...ServiceTitleProps}>
                   {service.title}
                 </Typography>
+                {service.facts && (
+                  <CardFacts>
+                    {/* Chaque fait reste sur une ligne, seul le séparateur peut couper. */}
+                    {service.facts.split(' · ').map((fact, i) => (
+                      <React.Fragment key={fact}>
+                        {i > 0 && ' · '}
+                        <span style={{ whiteSpace: 'nowrap' }}>{fact}</span>
+                      </React.Fragment>
+                    ))}
+                  </CardFacts>
+                )}
                 <Typography
                   {...ServiceTextProps}
                   dangerouslySetInnerHTML={service.text}
@@ -381,26 +433,25 @@ const Services = ({
             </ServiceCard>
           ))}
         </Box>
-        {bottomText && (
-          <Box {...BottomTextProps}>
-            <Typography variant="body1" color="gray.1">
-              {bottomText}
-            </Typography>
-          </Box>
-        )}
         {cta && (
           <Button
             {...CtaProps}
             {...cta}
             className="animate-fade-in-up"
-            onClick={() => {
-              if (cta.href && cta.href.includes('Catalogue-DECIDE')) {
-                track('brochure_download', { source: 'services_cta' });
-              }
-            }}
+            onClick={() => track('cta_calendly_click', { source: 'services_cta' })}
           >
             {cta.label}
           </Button>
+        )}
+        {brochure && (
+          <BrochureLink
+            href={brochure.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('brochure_download', { source: 'services_cta' })}
+          >
+            {brochure.label}
+          </BrochureLink>
         )}
       </Container>
 
@@ -416,7 +467,7 @@ const Services = ({
             </ModalCloseButton>
             <ModalImage
               src={openService.icon}
-              alt={openService.title}
+              alt={openService.alt || openService.title}
               objectPosition={openService.details && openService.details.imagePosition}
             />
             <ModalBody>
@@ -549,11 +600,6 @@ Services.propTypes = {
    */
   ServiceItemProps: PropTypes.object,
   /**
-   * Props of single service icon
-   * @See @pagerland/common/src/components/Img
-   */
-  ServiceIconProps: PropTypes.object,
-  /**
    * Props of single service title
    * @See @pagerland/common/src/components/Typography
    */
@@ -622,6 +668,8 @@ Services.defaultProps = {
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
+    maxWidth: 720,
+    mx: 'auto',
     mb: 4,
   },
   GridProps: {
@@ -634,45 +682,22 @@ Services.defaultProps = {
     mb: 4,
     justifyItems: 'center',
   },
-  ServiceIconProps: {
-    width: '100%',
-    height: 320,
-  },
   ServiceTitleProps: {
     textAlign: 'center',
     as: 'h3',
     variant: 'h4',
-    mb: 2,
+    mb: 1,
     mt: 0,
     color: 'black',
-  },
-  ServiceDurationProps: {
-    textAlign: 'center',
-    variant: 'body2',
-    color: 'gray.1',
-    backgroundColor: 'gray.5',
-    borderRadius: '16px',
-    px: 3,
-    py: 1,
-    mb: 3,
-    display: 'inline-block',
-    mx: 'auto',
-    fontWeight: 'normal',
   },
   ServiceTextProps: {
     color: 'gray.1',
     textAlign: 'center',
     variant: 'body2',
   },
-  BottomTextProps: {
-    textAlign: 'center',
-    mt: 4,
-    mb: 3,
-  },
   CtaProps: {
     textAlign: 'center',
     mx: 'auto',
-    variant: 'primary',
     as: 'a',
   },
   ...data.services,
