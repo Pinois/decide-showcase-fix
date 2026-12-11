@@ -87,7 +87,7 @@ const heroImages = [
   { src: Hero46, alt: 'Trois collaboratrices en séance de travail autour d’un ordinateur portable' },
   { src: Hero47, alt: 'Préparation d’atelier : prise de notes manuscrites concentrée' },
   { src: Hero48, alt: 'Animatrice DEC!DE en échange convivial autour d’une table de travail' },
-  { src: Hero94, alt: 'Portrait noir et blanc d’une co-fondatrice de DEC!DE ASBL' },
+  { src: Hero94, alt: 'Portrait noir et blanc d’une co-fondatrice de DEC!DE' },
   { src: Hero110, alt: 'Portrait posé d’une membre de l’équipe DEC!DE en costume bleu' },
   { src: Hero117, alt: 'Portrait en noir et blanc d’une co-fondatrice de DEC!DE en lumière naturelle' },
   { src: Hero139, alt: 'Lecture attentive d’une fiche d’atelier durant une session DEC!DE' },
@@ -430,7 +430,7 @@ export default {
     title: 'Une équipe <span class="hl">engagée</span>',
     text: {
       __html:
-        'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;elles.',
+        'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;nous.',
     },
     members: [
       {
