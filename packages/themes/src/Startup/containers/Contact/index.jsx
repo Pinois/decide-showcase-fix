@@ -1,153 +1,185 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { transparentize, darken } from 'polished';
+import { transparentize } from 'polished';
 
 import Box from '@pagerland/common/src/components/Box';
-import Typography from '@pagerland/common/src/components/Typography';
 import Container from '@pagerland/common/src/components/Container';
-
-import Card from '@pagerland/common/src/components/Card';
 import { Form, Formik } from 'formik';
 import Input from '@pagerland/common/src/components/Formik/Input';
 import Button from '@pagerland/common/src/components/Button';
-import Check from '@pagerland/icons/src/line/Check';
-import Bolt from '@pagerland/icons/src/line/Bolt';
-import Envelope from '@pagerland/icons/src/line/Envelope';
 
 import { track } from '@pagerland/common/src/utils/track';
 
 import { colors } from '../../styles';
 import data from '../../data';
-import Background from './Background';
 
-const CTAFeatureRow = styled.div`
+// Mélange des variantes 2b et 2d de docs/contact-idees-2.html :
+// fond beige très clair, pas de carte, formulaire à gauche à champs soulignés,
+// appel découverte et Marion à droite (et en premier sur téléphone).
+const Section = styled(Box)`
+  background-color: ${transparentize(0.93, colors.accent)};
+`;
+
+const Grid = styled.div`
+  display: grid;
+  gap: 56px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: center;
+  }
+`;
+
+const FormCol = styled.div`
+  order: 2;
+
+  @media (min-width: 1024px) {
+    order: 0;
+  }
+
+  /* Champs soulignés : on remplace la boîte du composant Input par une ligne. */
+  && label + div {
+    background: none;
+    border-radius: 0;
+    box-shadow: inset 0 -1.5px 0 ${transparentize(0.7, colors.primary)};
+  }
+
+  && .focused label + div {
+    box-shadow: inset 0 -2px 0 ${colors.primary};
+  }
+
+  && .error label + div {
+    box-shadow: inset 0 -2px 0 ${colors.error};
+  }
+
+  && input,
+  && textarea {
+    padding-left: 0;
+    padding-right: 0;
+    color: ${colors.primary};
+  }
+
+  && textarea {
+    min-height: 120px;
+  }
+`;
+
+const FormTitle = styled.h3`
+  margin: 0 0 24px;
+  font-size: 22px;
+  color: ${colors.primary};
+`;
+
+const SendLink = styled.button`
+  margin-top: 28px;
+  padding: 0 0 2px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: ${colors.primary};
+  background: none;
+  border: 0;
+  border-bottom: 2px solid ${colors.primary};
+  cursor: pointer;
+
+  span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover span {
+    transform: translateX(4px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+`;
+
+const Title = styled.h2`
+  margin: 0 0 12px;
+  font-size: 30px;
+  line-height: 1.25;
+  color: ${colors.primary};
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+`;
+
+const Lead = styled.p`
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: ${colors.gray[1]};
+`;
+
+const Facts = styled.ul`
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: ${colors.primary};
+  }
+
+  li::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: ${transparentize(0.8, colors.accent)};
+  }
+`;
+
+const Person = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  color: white;
-  font-size: 18px;
-  line-height: 1.5;
-`;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid ${transparentize(0.85, colors.primary)};
 
-const CTACheckCircle = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.82, '#ffffff')};
+  img {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
 
-  svg {
-    fill: ${colors.primary};
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: ${colors.gray[1]};
+  }
+
+  b {
+    display: block;
+    font-size: 16px;
+    color: ${colors.primary};
   }
 `;
 
-const CTAIconCircle = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.82, '#ffffff')};
-  margin: 0 auto 24px;
-
-  svg {
-    fill: ${darken(0.28, colors.secondary)};
-  }
-`;
-
-const MailerIconCircle = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.85, '#ffffff')};
-  margin: 0 auto 24px;
-
-  svg {
-    fill: white;
-  }
-`;
-
-const HoverCard = styled(Card)`
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px ${transparentize(0.78, colors.primary)};
-  }
-`;
-
-const Contact = ({
-  name,
-  mailer,
-  cta,
-  WrapperProps,
-  ContainerProps,
-  MainGridProps,
-  MailerCardProps,
-  MailerTitleProps,
-  MailerButtonProps,
-  CTACardProps,
-  CTATitleProps,
-  CTATextProps,
-  CTAListProps,
-  CTAListItemProps,
-  CTAButtonProps,
-}) => (
-  <Box name={name} {...WrapperProps}>
-    <Background />
-    <Container {...ContainerProps}>
-      {/* Grille avec CTA et formulaire */}
-      <Box {...MainGridProps}>
-        {/* Bloc CTA */}
-        <HoverCard {...CTACardProps} className="animate-fade-in-up animate-delay-1">
-          <Box>
-            <CTAIconCircle>
-              <Bolt width={28} height={28} />
-            </CTAIconCircle>
-            <Typography {...CTATitleProps} dangerouslySetInnerHTML={{ __html: cta.title }} />
-            <Typography {...CTATextProps}>{cta.text}</Typography>
-            <Box {...CTAListProps}>
-              {cta.features.map((feature, key) => (
-                <CTAFeatureRow key={key}>
-                  <CTACheckCircle>
-                    <Check width={14} height={14} />
-                  </CTACheckCircle>
-                  <span>{feature}</span>
-                </CTAFeatureRow>
-              ))}
-            </Box>
-          </Box>
-          <Button
-            {...CTAButtonProps}
-            href={cta.button.href}
-            as="a"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              if (cta.button.href && cta.button.href.includes('calendly.com')) {
-                track('cta_calendly_click', { source: 'contact_cta' });
-              }
-            }}
-          >
-            {cta.button.label}
-          </Button>
-        </HoverCard>
-
-        {/* Bloc formulaire */}
-        <HoverCard {...MailerCardProps} className="animate-fade-in-up animate-delay-2">
-          <MailerIconCircle>
-            <Envelope width={28} height={28} />
-          </MailerIconCircle>
-          <Typography {...MailerTitleProps}>{mailer.title}</Typography>
+const Contact = ({ name, mailer, cta, WrapperProps }) => (
+  <Section name={name} {...WrapperProps}>
+    <Container>
+      <Grid>
+        <FormCol className="animate-fade-in-up animate-delay-2">
+          <FormTitle>{mailer.title}</FormTitle>
           <Formik
             validationSchema={mailer.validationSchema}
             onSubmit={mailer.onSubmit}
@@ -156,156 +188,81 @@ const Contact = ({
                 ...acc,
                 [field.name]: field.initialValue,
               }),
-              {},
+              { message: '' },
             )}
           >
-            <Form name="contact" method="POST" data-netlify={true}>
-              <div>
-                {mailer.fields.map(field => (
+            {({ isSubmitting }) => (
+              <Form name="contact" method="POST" data-netlify={true}>
+                {mailer.fields.map((field) => (
                   <Input key={field.name} name={field.name} {...field} />
                 ))}
-              </div>
-              <Input multiline name="message" key="message" label="Message" placeholder="Votre message" />
-              <Button type="submit" {...MailerButtonProps}>
-                {mailer.cta}
-              </Button>
-            </Form>
+                <Input multiline name="message" label="Message" placeholder="Votre message" />
+                <SendLink type="submit" disabled={isSubmitting}>
+                  {mailer.cta} <span>→</span>
+                </SendLink>
+              </Form>
+            )}
           </Formik>
-        </HoverCard>
-      </Box>
+        </FormCol>
+
+        <div className="animate-fade-in-up animate-delay-1">
+          <Title>{cta.title}</Title>
+          <Lead>{cta.text}</Lead>
+          <Button
+            as="a"
+            variant="accent"
+            href={cta.button.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('cta_calendly_click', { source: 'contact_cta' })}
+          >
+            {cta.button.label}
+          </Button>
+          <Facts>
+            {cta.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </Facts>
+          {cta.person && (
+            <Person>
+              <img src={cta.person.photo} alt={cta.person.name} />
+              <p>
+                <b>{cta.person.label}</b>
+                {cta.person.role}
+              </p>
+            </Person>
+          )}
+        </div>
+      </Grid>
     </Container>
-  </Box>
+  </Section>
 );
 
 Contact.propTypes = {
-  /**
-   * Name of container, can be used for anchors
-   */
   name: PropTypes.string.isRequired,
-  /**
-   * Wrapper props
-   * @See @pagerland/common/src/components/Box
-   */
   WrapperProps: PropTypes.object,
-  /**
-   * Component container props
-   * @See @pagerland/common/src/components/Container
-   */
-  ContainerProps: PropTypes.object,
-  /**
-   * Caption props
-   * @See @pagerland/common/src/components/Box
-   */
-  DetailsWrapperProps: PropTypes.object,
-  /**
-   * Title text props
-   * @See @pagerland/common/src/components/Typography
-   */
-  TitleProps: PropTypes.object,
-  /**
-   * Props of section item wrapper
-   * @See @pagerland/common/src/components/Box
-   */
-  SectionItemProps: PropTypes.object,
-  /**
-   * Props of section icon wrapper
-   * @See @pagerland/common/src/components/Icon
-   */
-  SectionIconProps: PropTypes.object,
-  /**
-   * Props of section text wrapper
-   * @See @pagerland/common/src/components/Typography
-   */
-  SectionTextProps: PropTypes.object,
-  /**
-   * Wrapper for social link buttons
-   * @See @pagerland/common/src/components/Box
-   */
-  SocialLinkWrapperProps: PropTypes.object,
-  /**
-   * Social link item
-   * @See @pagerland/common/src/components/Link
-   */
-  SocialLinkProps: PropTypes.object,
-  /**
-   * Props of mailer card
-   * @See @pagerland/common/src/components/Card
-   */
-  MailerCardProps: PropTypes.object,
-  /**
-   * Props of mailer title
-   * @See @pagerland/common/src/components/Typography
-   */
-  MailerTitleProps: PropTypes.object,
-  /**
-   * Props of mailer button
-   * @See @pagerland/common/src/components/Button
-   */
-  MailerButtonProps: PropTypes.object,
-  /**
-   * Title node of component
-   */
-  title: PropTypes.node,
-  /**
-   * Sections with contact details
-   */
-  sections: PropTypes.arrayOf(
-    PropTypes.shape({
-      icon: PropTypes.elementType,
-      text: PropTypes.node,
-    }),
-  ),
-  /**
-   * Social media links
-   */
-  socialLinks: PropTypes.arrayOf(
-    PropTypes.shape({
-      icon: PropTypes.elementType,
-      href: PropTypes.string,
-      title: PropTypes.string,
-    }),
-  ),
-  /**
-   * Mailer details
-   */
-  mailer: PropTypes.shape({
-    /**
-     * Title of mailer
-     */
+  cta: PropTypes.shape({
     title: PropTypes.node,
-    /**
-     * Send button content
-     */
+    text: PropTypes.node,
+    features: PropTypes.arrayOf(PropTypes.string),
+    button: PropTypes.shape({ label: PropTypes.node, href: PropTypes.string }),
+    person: PropTypes.shape({
+      name: PropTypes.string,
+      label: PropTypes.string,
+      role: PropTypes.string,
+      photo: PropTypes.string,
+    }),
+  }),
+  mailer: PropTypes.shape({
+    title: PropTypes.node,
     cta: PropTypes.node,
-    /**
-     * Formik validation schema
-     * @see https://jaredpalmer.com/formik/docs/guides/validation
-     */
     validationSchema: PropTypes.object,
-    /**
-     * Form submit function
-     */
     onSubmit: PropTypes.func,
-    /**
-     * List of fields
-     */
     fields: PropTypes.arrayOf(
       PropTypes.shape({
-        /**
-         * Name of field
-         */
         name: PropTypes.string.isRequired,
-        /**
-         * Type of field
-         */
         type: PropTypes.string,
-        /**
-         * Placeholder for field
-         */
         placeholder: PropTypes.string,
-        /**
-         * Initial value used in formik
-         */
         initialValue: PropTypes.string,
       }),
     ),
@@ -314,122 +271,11 @@ Contact.propTypes = {
 
 Contact.defaultProps = {
   WrapperProps: {
-    overflow: 'hidden',
-    position: 'relative',
-    pt: {
+    py: {
       _: 56,
-      md: 64,
-      lg: 96,
+      md: 80,
+      lg: 112,
     },
-    pb: {
-      _: 56,
-      md: 64,
-      lg: 120,
-    },
-  },
-  ContainerProps: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: {
-      _: 'center',
-      lg: 'flex-start',
-    },
-    flexDirection: {
-      _: 'column',
-      lg: 'row',
-    },
-  },
-  MainGridProps: {
-    display: 'flex',
-    flexDirection: {
-      _: 'column',
-      lg: 'row',
-    },
-    justifyContent: 'space-between',
-    alignItems: {
-      _: 'center',
-      lg: 'stretch',
-    },
-    gap: {
-      _: 4,
-      lg: 6,
-    },
-    width: '100%',
-  },
-  CTACardProps: {
-    bg: 'secondary',
-    width: '100%',
-    maxWidth: 544,
-    p: {
-      _: 24,
-      md: 5,
-    },
-    boxShadow: 'secondary',
-    borderRadius: {
-      _: 'large',
-      md: 'xxxLarge',
-    },
-    color: 'white',
-    position: 'relative',
-    mb: {
-      _: 4,
-      lg: 0,
-    },
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    minHeight: '100%',
-  },
-  CTATitleProps: {
-    as: 'h3',
-    variant: 'h2',
-    color: 'white',
-    mb: 3,
-  },
-  CTATextProps: {
-    variant: 'body1',
-    color: 'gray.6',
-    mb: 4,
-    lineHeight: 1.6,
-  },
-  CTAListProps: {
-    mb: 4,
-  },
-  CTAListItemProps: {
-    variant: 'body1',
-    color: 'white',
-    mb: 2,
-  },
-  CTAButtonProps: {
-    variant: 'primary',
-    width: '100%',
-  },
-  MailerCardProps: {
-    bg: 'primary',
-    width: '100%',
-    maxWidth: 544,
-    p: {
-      _: 24,
-      md: 5,
-    },
-    boxShadow: 'primary',
-    borderRadius: {
-      _: 'large',
-      md: 'xxxLarge',
-    },
-    color: 'gray.7',
-    position: 'relative',
-  },
-  MailerTitleProps: {
-    as: 'h3',
-    variant: 'h2',
-    color: 'gray.7',
-    mb: 4,
-  },
-  MailerButtonProps: {
-    mt: 4,
-    variant: 'secondary',
-    width: '100%',
   },
   ...data.contact,
 };

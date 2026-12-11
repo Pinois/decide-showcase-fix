@@ -295,23 +295,20 @@ export default {
   },
   agenda: {
     title: 'Nos formations inter-entreprises',
-    subtitle: 'Trois thématiques, trois dates à Bruxelles',
-    // Sous-titre et bouton affichés quand aucune session n'est à venir.
-    subtitleNoDates: 'Trois thématiques, à Bruxelles, prochaines dates à venir',
-    notifyLabel: 'Me prévenir des prochaines dates',
-    notifyEmail: 'marie@decideetvous.com',
+    heading: 'Prochaines sessions à Bruxelles',
     text: {
       __html:
         'Une journée à Bruxelles, 15 personnes maximum, avec des responsables RSE d\'autres organisations. On repart avec un plan et des contacts.',
     },
-    contactNote: 'Des questions sur ces formations ?',
-    contactLabel: 'Contactez Marie',
-    contactHref: 'mailto:marie@decideetvous.com',
+    // Lien par formation quand aucune date n'est à venir (mailto vers Marie).
+    notifyLabel: 'Me prévenir',
+    notifyEmail: 'marie@decideetvous.com',
+    contact: { label: 'Une question ?', name: 'Marie', email: 'marie@decideetvous.com' },
     sessions: [
       {
         title: 'Embarquez vos collègues dans la transition',
-        text:
-          "Embarquer ses collaborateurs, c'est le levier le plus puissant pour transformer durablement les pratiques. Cette formation associe apports théoriques et outils actionnables pour faire de votre stratégie durabilité une aventure humaine, fédératrice et enthousiasmante.",
+        summary:
+          'Des apports et des outils concrets pour faire de votre stratégie durabilité une aventure collective.',
         month: 'Septembre',
         year: '2026',
         days: '28 & 29',
@@ -320,8 +317,8 @@ export default {
       },
       {
         title: "Fresque de l'Entreprise Régénérative",
-        text:
-          "Et si votre entreprise devenait un acteur au service du vivant ? Cette fresque interactive vous plonge au cœur des interdépendances entre votre activité et les écosystèmes humains et naturels, puis construit avec vous un plan d'action concret pour amorcer une transformation durable.",
+        summary:
+          "Une fresque interactive pour relier votre activité au vivant et repartir avec un plan d'action.",
         month: 'Octobre',
         year: '2026',
         days: '20',
@@ -330,8 +327,8 @@ export default {
       },
       {
         title: 'Numérique & IA : la matérialité cachée',
-        text:
-          "Cette formation lève le voile sur les impacts invisibles du numérique et de l'IA, donne des repères chiffrés pour distinguer les vraies bonnes pratiques, et aide à bâtir un plan d'action sur mesure pour vos usages professionnels.",
+        summary:
+          "Les impacts invisibles du numérique et de l'IA, des repères chiffrés et un plan d'action pour vos usages.",
         month: 'Décembre',
         year: '2026',
         days: '3',
@@ -343,8 +340,8 @@ export default {
     sessionCtaHref: '#',
     info: {
       location: 'Village Partenaire (Bruxelles)',
-      capacity: '15 places maximum',
-      audience: 'Chargés de projets durables et responsables RSE',
+      group: '15 personnes maximum',
+      places: '15 places',
     },
   },
   about: {
@@ -655,10 +652,17 @@ export default {
       button: {
         label: 'Réserver un appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min'
-      }
+      },
+      // Personne qui mène l'appel découverte.
+      person: {
+        name: 'Marion De Backer',
+        label: 'Vous parlerez avec Marion',
+        role: 'Co-fondatrice, éco-conseillère',
+        photo: MarionPhoto,
+      },
     },
     mailer: {
-      title: 'Contactez-nous',
+      title: 'Écrivez-nous',
       cta: 'Envoyer',
       validationSchema: Yup.object({
         name: Yup.string()

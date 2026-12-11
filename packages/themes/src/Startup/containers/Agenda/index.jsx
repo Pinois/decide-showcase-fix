@@ -1,194 +1,174 @@
-import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
-import { transparentize } from "polished";
+import React from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { transparentize } from 'polished';
 
-import Box from "@pagerland/common/src/components/Box";
-import Typography from "@pagerland/common/src/components/Typography";
-import Container from "@pagerland/common/src/components/Container";
+import Box from '@pagerland/common/src/components/Box';
+import Container from '@pagerland/common/src/components/Container';
 
-import MapPin from "@pagerland/icons/src/line/MapPin";
-import UsersAlt from "@pagerland/icons/src/line/UsersAlt";
-import FocusTarget from "@pagerland/icons/src/line/FocusTarget";
+import { track } from '@pagerland/common/src/utils/track';
 
-import { track } from "@pagerland/common/src/utils/track";
+import data from '../../data';
+import { colors } from '../../styles';
 
-import data from "../../data";
-import { breakpoints, colors } from "../../styles";
-import Background from "../Pricing/Background";
-
-// Le fond partagé (Pricing, Team) démarre 250 px au-dessus de la section :
-// avec overflow hidden, le haut de la vague était coupé net. Ici on le cale
-// dans la section pour que la vague s'affiche entière (au-delà du mobile).
-const AgendaBackground = styled(Background)`
-  @media (min-width: ${breakpoints.md}) {
-    && {
-      top: 0;
-      height: 100%;
-    }
-  }
-`;
-
-const SessionCard = styled(Box)`
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  border-radius: 64px;
+// Variante 4a de docs/agenda-idees-2.html : colonne bleu nuit à gauche,
+// une ligne par formation à droite, avec son propre lien d'action.
+const Panel = styled.div`
+  display: grid;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 48, 61, 0.06);
-  border: 1px solid ${colors.gray[5]};
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 24px;
+  background-color: white;
+  box-shadow: 0 8px 24px ${transparentize(0.94, colors.primary)};
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px ${transparentize(0.78, colors.primary)};
+  @media (min-width: 1024px) {
+    grid-template-columns: 380px 1fr;
   }
 `;
 
-const CardHeader = styled(Box)`
-  background-color: ${transparentize(0.82, colors.accent)};
-  padding: 28px 24px;
-  text-align: center;
+const Side = styled.div`
+  padding: 40px 28px;
+  background-color: ${colors.primary};
+  color: white;
+
+  @media (min-width: 768px) {
+    padding: 56px 48px;
+  }
 `;
 
-const HeaderDays = styled.div`
-  font-size: 18px;
-  font-weight: 700;
-  color: ${colors.accent};
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  line-height: 1.3;
-`;
-
-const HeaderYear = styled.div`
+const Kicker = styled.h2`
+  margin: 0 0 8px;
   font-size: 13px;
-  font-weight: 500;
-  color: ${transparentize(0.3, colors.accent)};
-  letter-spacing: 2px;
-  margin-top: 2px;
-`;
-
-const CardBody = styled(Box)`
-  padding: 40px 32px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-`;
-
-const FormationTitle = styled.h3`
-  font-size: 18px;
   font-weight: 700;
-  color: ${colors.primary};
-  text-align: left;
-  line-height: 1.35;
-  margin: 0 0 12px 0;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: ${colors.accent};
 `;
 
-const FormationText = styled.p`
-  font-size: 14px;
+const Heading = styled.p`
+  margin: 0 0 16px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: white;
+
+  @media (min-width: 768px) {
+    font-size: 36px;
+  }
+`;
+
+const Summary = styled.p`
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: ${transparentize(0.18, 'white')};
+`;
+
+const InfoList = styled.dl`
+  margin: 28px 0 0;
+
+  div {
+    padding: 12px 0;
+    border-top: 1px solid ${transparentize(0.82, 'white')};
+  }
+
+  dt {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: ${transparentize(0.4, 'white')};
+  }
+
+  dd {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid ${transparentize(0.5, colors.accent)};
+  }
+`;
+
+const Rows = styled.ul`
+  margin: 0;
+  padding: 8px 28px;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    padding: 16px 48px;
+  }
+`;
+
+const Row = styled.li`
+  display: grid;
+  gap: 8px;
+  padding: 24px 0;
+  border-bottom: 1px solid ${colors.gray[5]};
+  text-align: left;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: 150px 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+`;
+
+const When = styled.div`
+  color: ${colors.accent};
+  line-height: 1.2;
+
+  b {
+    display: block;
+    font-size: 22px;
+  }
+
+  span {
+    font-size: 14px;
+  }
+`;
+
+const RowTitle = styled.h3`
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: ${colors.primary};
+`;
+
+const RowText = styled.p`
+  margin: 0;
+  font-size: 15px;
   line-height: 1.6;
   color: ${colors.gray[1]};
-  text-align: left;
-  margin: 0 0 24px 0;
-  padding-bottom: 24px;
-  border-bottom: 1px solid ${colors.gray[6]};
 `;
 
-const InfoLine = styled(Box)`
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
-
-  &:last-of-type {
-    margin-bottom: 0;
-  }
-`;
-
-const InfoIconWrap = styled(Box)`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: ${transparentize(0.85, colors.primary)};
-  flex-shrink: 0;
-
-  svg {
-    fill: ${colors.primary};
-  }
-`;
-
-const InfoText = styled(Typography)`
-  margin: 0;
-  line-height: 32px;
-  text-align: left;
-`;
-
-const Subtitle = styled.p`
-  font-size: 15px;
-  font-weight: 600;
-  color: ${colors.accent};
-  margin: 0 0 24px 0;
-  letter-spacing: 0.3px;
-`;
-
-const ContactNote = styled(Box)`
-  margin-top: 40px;
-  text-align: center;
-  font-size: 14px;
+const RowMeta = styled.p`
+  margin: 6px 0 0;
+  font-size: 13px;
   color: ${colors.gray[1]};
 `;
 
-const ContactLink = styled.a`
-  color: ${colors.primary};
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid ${transparentize(0.7, colors.primary)};
-  transition: border-color 0.2s ease;
-
-  &:hover {
-    border-bottom-color: ${colors.primary};
-  }
-`;
-
-const CardFooter = styled.a`
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 24px;
+const RowLink = styled.a`
+  justify-self: start;
   font-size: 14px;
   font-weight: 700;
-  color: ${colors.primary};
+  white-space: nowrap;
   text-decoration: none;
-  background-color: transparent;
-  transition: color 0.2s ease;
-  cursor: pointer;
+  color: ${(props) => (props.$accent ? colors.accent : colors.primary)};
 
-  &:hover {
-    color: ${colors.shades.primary[1]};
-
-    span.arrow {
-      transform: translateX(4px);
-    }
-  }
-
-  span.arrow {
+  span {
     display: inline-block;
     transition: transform 0.2s ease;
   }
-`;
 
-const HeaderSoon = styled.div`
-  font-size: 15px;
-  font-weight: 700;
-  color: ${colors.accent};
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  line-height: 1.3;
+  &:hover span {
+    transform: translateX(4px);
+  }
 `;
 
 const isUpcoming = (session) => {
@@ -201,157 +181,114 @@ const isUpcoming = (session) => {
 const Agenda = ({
   name,
   title,
-  subtitle,
-  subtitleNoDates,
-  notifyLabel,
-  notifyEmail,
+  heading,
   text,
   sessions,
   sessionCtaLabel,
   sessionCtaHref,
   info,
-  contactNote,
-  contactLabel,
-  contactHref,
+  notifyLabel,
+  notifyEmail,
+  contact,
   WrapperProps,
-  ContainerProps,
-  CaptionProps,
-  TitleProps,
-  TextProps,
 }) => {
   const upcoming = sessions.filter(isUpcoming);
-  // Aucune date à venir : on montre les thématiques sans date, avec un
-  // bouton pour être prévenu des prochaines sessions.
+  // Aucune date à venir : on montre toutes les thématiques, sans date.
   const noDates = upcoming.length === 0;
-  const cards = noDates ? sessions : upcoming;
+  const rows = noDates ? sessions : upcoming;
 
   return (
     <Box name={name} {...WrapperProps}>
-      <AgendaBackground />
-      <Container {...ContainerProps}>
-        <Box {...CaptionProps} className="animate-fade-in-up">
-          <Typography
-            {...TitleProps}
-            dangerouslySetInnerHTML={{ __html: title }}
-          />
-          {subtitle && (
-            <Subtitle>
-              {noDates && subtitleNoDates ? subtitleNoDates : subtitle}
-            </Subtitle>
-          )}
-          <Typography {...TextProps} dangerouslySetInnerHTML={text} />
-        </Box>
+      <Container>
+        <Panel className="animate-fade-in-up">
+          <Side>
+            <Kicker>{title}</Kicker>
+            <Heading>{heading}</Heading>
+            <Summary dangerouslySetInnerHTML={text} />
+            <InfoList>
+              <div>
+                <dt>Lieu</dt>
+                <dd>{info.location}</dd>
+              </div>
+              <div>
+                <dt>Groupe</dt>
+                <dd>{info.group}</dd>
+              </div>
+              {contact && (
+                <div>
+                  <dt>{contact.label}</dt>
+                  <dd>
+                    {contact.name},{' '}
+                    <a
+                      href={`mailto:${contact.email}`}
+                      onClick={() =>
+                        track('mailto_click', { source: 'agenda', address: contact.email })
+                      }
+                    >
+                      {contact.email}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </InfoList>
+          </Side>
 
-        <Box
-          display="flex"
-          flexWrap="wrap"
-          justifyContent="center"
-          style={{ gap: "28px" }}
-        >
-          {cards.map((session, index) => (
-            <SessionCard
-              key={index}
-              className={`animate-fade-in-up animate-delay-${index + 1}`}
-              width={{ _: "100%", md: 320, lg: 340 }}
-            >
-              <CardHeader>
+          <Rows>
+            {rows.map((session) => (
+              <Row key={session.title}>
+                <When>
+                  {noDates ? (
+                    <>
+                      <b>Dates</b>
+                      <span>à venir</span>
+                    </>
+                  ) : (
+                    <>
+                      <b>
+                        {session.days} {session.month.toLowerCase()}
+                      </b>
+                      <span>{session.year}</span>
+                    </>
+                  )}
+                </When>
+                <div>
+                  <RowTitle>{session.title}</RowTitle>
+                  <RowText>{session.summary}</RowText>
+                  <RowMeta>
+                    {info.location} · {info.places}
+                  </RowMeta>
+                </div>
                 {noDates ? (
-                  <HeaderSoon>Dates à venir</HeaderSoon>
-                ) : (
-                  <>
-                    <HeaderDays>
-                      {session.days} {session.month}
-                    </HeaderDays>
-                    <HeaderYear>{session.year}</HeaderYear>
-                  </>
-                )}
-              </CardHeader>
-
-              <CardBody>
-                <FormationTitle>{session.title}</FormationTitle>
-                <FormationText>{session.text}</FormationText>
-
-                <InfoLine>
-                  <InfoIconWrap>
-                    <MapPin width={16} height={16} />
-                  </InfoIconWrap>
-                  <InfoText variant="body2" color="gray.1">
-                    {info.location}
-                  </InfoText>
-                </InfoLine>
-
-                <InfoLine>
-                  <InfoIconWrap>
-                    <UsersAlt width={16} height={16} />
-                  </InfoIconWrap>
-                  <InfoText variant="body2" color="gray.1">
-                    {info.capacity}
-                  </InfoText>
-                </InfoLine>
-
-                <InfoLine>
-                  <InfoIconWrap>
-                    <FocusTarget width={16} height={16} />
-                  </InfoIconWrap>
-                  <InfoText variant="body2" color="gray.1">
-                    {info.audience}
-                  </InfoText>
-                </InfoLine>
-
-                {noDates ? (
-                  <CardFooter
+                  <RowLink
                     href={`mailto:${notifyEmail}?subject=${encodeURIComponent(
                       `Prochaines dates : ${session.title}`
                     )}`}
                     onClick={() =>
-                      track("mailto_click", {
-                        source: "agenda_notify",
-                        address: notifyEmail,
-                      })
+                      track('mailto_click', { source: 'agenda_notify', address: notifyEmail })
                     }
                   >
-                    {notifyLabel}
-                    <span className="arrow">→</span>
-                  </CardFooter>
+                    {notifyLabel} <span>→</span>
+                  </RowLink>
                 ) : (
-                  <CardFooter
+                  <RowLink
+                    $accent
                     href={session.href || sessionCtaHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
-                      track("agenda_session_click", {
+                      track('agenda_session_click', {
                         month: session.month,
                         year: session.year,
                       })
                     }
                   >
-                    {sessionCtaLabel}
-                    <span className="arrow">→</span>
-                  </CardFooter>
+                    {sessionCtaLabel} <span>→</span>
+                  </RowLink>
                 )}
-              </CardBody>
-            </SessionCard>
-          ))}
-        </Box>
-
-        {contactHref && (
-          <ContactNote className="animate-fade-in-up animate-delay-4">
-            {contactNote}{" "}
-            <ContactLink
-              href={contactHref}
-              onClick={() => {
-                if (contactHref && contactHref.startsWith("mailto:")) {
-                  track("mailto_click", {
-                    source: "agenda",
-                    address: contactHref.replace("mailto:", "").split("?")[0],
-                  });
-                }
-              }}
-            >
-              {contactLabel} →
-            </ContactLink>
-          </ContactNote>
-        )}
+              </Row>
+            ))}
+          </Rows>
+        </Panel>
       </Container>
     </Box>
   );
@@ -360,20 +297,13 @@ const Agenda = ({
 Agenda.propTypes = {
   name: PropTypes.string.isRequired,
   WrapperProps: PropTypes.object,
-  ContainerProps: PropTypes.object,
-  CaptionProps: PropTypes.object,
-  TitleProps: PropTypes.object,
-  TextProps: PropTypes.object,
   title: PropTypes.node,
-  subtitle: PropTypes.string,
-  subtitleNoDates: PropTypes.string,
-  notifyLabel: PropTypes.string,
-  notifyEmail: PropTypes.string,
-  text: PropTypes.node,
+  heading: PropTypes.node,
+  text: PropTypes.object,
   sessions: PropTypes.arrayOf(
     PropTypes.shape({
       title: PropTypes.string,
-      text: PropTypes.string,
+      summary: PropTypes.string,
       month: PropTypes.string,
       year: PropTypes.string,
       days: PropTypes.string,
@@ -385,48 +315,26 @@ Agenda.propTypes = {
   sessionCtaHref: PropTypes.string,
   info: PropTypes.shape({
     location: PropTypes.string,
-    capacity: PropTypes.string,
-    audience: PropTypes.string,
+    group: PropTypes.string,
+    places: PropTypes.string,
   }),
-  contactNote: PropTypes.string,
-  contactLabel: PropTypes.string,
-  contactHref: PropTypes.string,
+  notifyLabel: PropTypes.string,
+  notifyEmail: PropTypes.string,
+  contact: PropTypes.shape({
+    label: PropTypes.string,
+    name: PropTypes.string,
+    email: PropTypes.string,
+  }),
 };
 
 Agenda.defaultProps = {
   WrapperProps: {
-    pt: {
+    py: {
       _: 56,
       md: 64,
       lg: 80,
     },
-    pb: {
-      _: 56,
-      md: 64,
-      lg: 80,
-    },
-    position: "relative",
-    overflow: "hidden",
-  },
-  ContainerProps: {
-    textAlign: "center",
-  },
-  CaptionProps: {
-    mb: 4,
-    maxWidth: 720,
-    mx: "auto",
-  },
-  TitleProps: {
-    as: "h2",
-    variant: "h2",
-    color: "black",
-    mb: 1,
-  },
-  TextProps: {
-    variant: "body1",
-    color: "gray.1",
-    mb: 4,
-    lineHeight: 1.6,
+    position: 'relative',
   },
   ...data.agenda,
 };
