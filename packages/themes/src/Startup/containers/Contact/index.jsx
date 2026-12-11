@@ -20,7 +20,6 @@ import { track } from '@pagerland/common/src/utils/track';
 import { colors } from '../../styles';
 import data from '../../data';
 import Background from './Background';
-import Squares from './Squares';
 
 const CTAFeatureRow = styled.div`
   display: flex;
@@ -145,7 +144,6 @@ const Contact = ({
 
         {/* Bloc formulaire */}
         <HoverCard {...MailerCardProps} className="animate-fade-in-up animate-delay-2">
-          <Squares />
           <MailerIconCircle>
             <Envelope width={28} height={28} />
           </MailerIconCircle>

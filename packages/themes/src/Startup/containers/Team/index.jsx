@@ -1,7 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import { transparentize } from 'polished';
 
 import Box from '@pagerland/common/src/components/Box';
 import Typography from '@pagerland/common/src/components/Typography';
@@ -12,7 +10,6 @@ import Linkedin from '@pagerland/icons/src/monochrome/Linkedin';
 import EnvelopeAlt from '@pagerland/icons/src/line/EnvelopeAlt';
 
 import data from '../../data';
-import { colors } from '../../styles';
 import Background from '../Pricing/Background';
 import {
   MemberCard,
@@ -23,32 +20,11 @@ import {
   SocialIconLink,
 } from './styled.components';
 
-// Ligne discrète en bas de section, avec un lien vers le conseil d'administration du pied de page.
-const AsblNote = styled.p`
-  margin: 48px 0 0;
-  font-size: 14px;
-  color: ${colors.gray[1]};
-
-  a {
-    color: ${colors.primary};
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 1px solid ${transparentize(0.6, colors.accent)};
-  }
-
-  a:hover {
-    border-bottom-color: ${colors.accent};
-  }
-`;
-
 const Team = ({
   name,
   title,
   text,
   members,
-  asblNote,
-  asblLink,
   WrapperProps,
   ContainerProps,
   CaptionProps,
@@ -101,12 +77,6 @@ const Team = ({
           </MemberCard>
         ))}
       </Grid>
-      {asblNote && (
-        <AsblNote>
-          {asblNote}{' '}
-          {asblLink && <a href={asblLink.href}>{asblLink.label} →</a>}
-        </AsblNote>
-      )}
     </Container>
   </Box>
 );

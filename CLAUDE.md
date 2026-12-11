@@ -121,7 +121,7 @@ Définies dans `packages/themes/src/Startup/containers/` :
 | `Services` | ✅ `name="services"` | Renommé "Nos formations" dans la nav |
 | `Agenda` | ✅ `name="agenda"` | Section ajoutée récemment |
 | `About` | ✅ `name="about"` | Section "Accompagnements" + cartes harmonisées |
-| `Team` | ✅ `name="team"` | Photos `Decide 68/79/89.jpg` (Marion / Manon / Marie) |
+| `Team` | ✅ `name="team"` | Photos `Decide 68/79/89.jpg` (Marion / Marie / Manon) |
 | `FAQ` | ✅ `name="faq"` | |
 | `Contact` | ✅ `name="contact"` | |
 | `Footer` | ✅ | Refonte 4 colonnes (`d77e38b`) |

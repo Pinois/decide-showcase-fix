@@ -75,11 +75,11 @@ import Article5 from './assets/articles/article-5.jpg';
 import Article52x from './assets/articles/article-5@2x.jpg';
 
 import MarionPhoto from './assets/Decide 68.jpg';
-import ManonPhoto from './assets/Decide 79.jpg';
-import MariePhoto from './assets/Decide 89.jpg';
+import MariePhoto from './assets/Decide 79.jpg';
+import ManonPhoto from './assets/Decide 89.jpg';
 
 const heroImages = [
-  { src: Hero124, alt: "L'équipe de DEC!DE ASBL, trois fondatrices côte à côte" },
+  { src: Hero124, alt: "L'équipe de DEC!DE, trois formatrices côte à côte" },
   { src: Hero140, alt: 'Atelier Jeu de la Ficelle : deux participantes étudient une carte autour de la table' },
   { src: Hero154, alt: 'Participante attentive durant un atelier collaboratif DEC!DE' },
   { src: Hero176, alt: 'Formatrice DEC!DE animant une session au tableau devant un groupe' },
@@ -154,7 +154,7 @@ export default {
     },
     text: {
       __html:
-        "DEC!DE, ASBL bruxelloise, <b><span class=\"hl\">forme et accompagne</span></b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
+        "DEC!DE <b><span class=\"hl\">forme et accompagne</span></b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
     },
     actions: [
       {
@@ -432,8 +432,6 @@ export default {
       __html:
         'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;elles.',
     },
-    asblNote: "DEC!DE est une ASBL : pas d'actionnaires, un conseil d'administration bénévole.",
-    asblLink: { label: "Voir le conseil d'administration", href: '#conseil-administration' },
     members: [
       {
         name: 'Marion De Backer',
@@ -451,8 +449,8 @@ export default {
         name: 'Manon Berhin',
         position: 'Co-fondatrice, éco-conseillère',
         image: {
-          src: MariePhoto,
-          srcSet: `${MariePhoto} 1x, ${MariePhoto} 2x`,
+          src: ManonPhoto,
+          srcSet: `${ManonPhoto} 1x, ${ManonPhoto} 2x`,
         },
         linkedin: 'https://www.linkedin.com/in/manon-berhin-0aa82154/',
         email: 'manon@decideetvous.com',
@@ -463,8 +461,8 @@ export default {
         name: 'Marie Debournoux',
         position: 'Ingénieure agronome',
         image: {
-          src: ManonPhoto,
-          srcSet: `${ManonPhoto} 1x, ${ManonPhoto} 2x`,
+          src: MariePhoto,
+          srcSet: `${MariePhoto} 1x, ${MariePhoto} 2x`,
         },
         linkedin: 'https://www.linkedin.com/in/marie-debournoux-96a441155/',
         email: 'marie@decideetvous.com',
@@ -651,13 +649,9 @@ export default {
   },
   contact: {
     cta: {
-      title: 'Passez à l\'action <span class="hl">maintenant</span>',
-      text: 'Transformez votre entreprise avec nos formations sur mesure en développement durable.',
-      features: [
-        'Expertise reconnue',
-        'Accompagnement personnalisé',
-        'Résultats mesurables'
-      ],
+      title: 'Un appel de 30 minutes pour savoir si on peut vous aider',
+      text: "Sans engagement. Si on n'est pas les bonnes personnes, on vous dira vers qui aller.",
+      features: ['Devis gratuit', 'Intervention sous 2 à 4 semaines', 'Partout en Belgique, dans vos locaux'],
       button: {
         label: 'Réserver un appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min'
@@ -739,7 +733,7 @@ export default {
   copyright: '© DEC!DE ASBL',
   newFooter: {
     logo: 'DEC!DE',
-    baseline: 'Formations durables pour des entreprises responsables',
+    baseline: 'Formations et accompagnements pour embarquer vos équipes dans la transition. Bruxelles, partout en Belgique.',
     socialLinks: [
       {
         icon: LinkedinAlt,
@@ -867,8 +861,17 @@ export default {
       },
       {
         question: 'Est-ce que vous intervenez partout en Belgique ?',
-        answer: 'Oui, nous intervenons dans toute la Belgique. Nos formations peuvent aussi se faire en distanciel selon vos besoins.'
-      }
+        answer: 'Oui, nous intervenons dans toute la Belgique, dans vos locaux.',
+      },
+      {
+        question: 'Comment se passe le premier contact ?',
+        answer:
+          'Un appel de 30 minutes avec Marion pour comprendre votre contexte. Vous recevez ensuite une proposition et un devis gratuit, sans engagement.',
+      },
+      {
+        question: 'Intervenez-vous en néerlandais ?',
+        answer: 'Oui, en partenariat avec des acteurs néerlandophones.',
+      },
     ]
   },
   partners: {
