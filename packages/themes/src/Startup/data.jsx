@@ -144,7 +144,7 @@ export default {
     ],
     actions: [
       {
-        label: 'Réservez un appel découverte (30 min)',
+        label: 'Réserver un appel découverte (30 min)',
         // Libellé affiché entre 1024 et 1279 px, où la place manque.
         shortLabel: 'Appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min',
@@ -155,31 +155,27 @@ export default {
   },
   welcome: {
     title: {
-      __html: "Le coup de pouce dont l'écologie a <span class=\"hl\">besoin</span>",
+      __html: 'Le coup de pouce pour que vos collègues <span class="hl">embarquent</span>',
     },
     text: {
       __html:
-        "DEC!DE <b><span class=\"hl\">sensibilise et forme</span></b> les organisations aux enjeux environnementaux et les <b><span class=\"hl\">accompagne</span></b> dans l'intégration de la durabilité dans leur stratégie ainsi que dans la mise en place de dynamiques collectives pour mener à bien les projets de transition.",
+        "DEC!DE, ASBL bruxelloise, <b><span class=\"hl\">forme et accompagne</span></b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
     },
     actions: [
-      {
-        label: 'Télécharger notre brochure',
-        as: 'a',
-        href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        download: true,
-        variant: 'primary',
-      },
       {
         label: 'Réserver un appel découverte (30 min)',
         as: 'a',
         href: 'https://calendly.com/marion-decideetvous/30min',
         target: '_blank',
         rel: 'noopener noreferrer',
-        variant: 'default',
+        variant: 'accent',
       },
     ],
+    // Lien texte sous le bouton, vers la brochure PDF.
+    catalogue: {
+      label: 'Voir le catalogue 2025',
+      href: 'https://github.com/Pinois/files/raw/main/Catalogue-DECIDE-2025.pdf',
+    },
     images: heroImages,
     avatars: [
       {
@@ -197,7 +193,7 @@ export default {
     ],
   },
   services: {
-    title: 'Nos formations',
+    title: 'Votre plan durabilité est prêt. Et vos collègues&nbsp;?',
     subtitle: 'Sur mesure, dans votre organisation',
     text: {
       __html: 'Des modules thématiques pratiques et immersifs pour comprendre et agir.<br/>D\'une introduction à une exploration approfondie.<br/>De 1h30 à deux journées.',
@@ -650,7 +646,7 @@ export default {
         'Résultats mesurables'
       ],
       button: {
-        label: 'Réserver un appel',
+        label: 'Réserver un appel découverte (30 min)',
         href: 'https://calendly.com/marion-decideetvous/30min'
       }
     },

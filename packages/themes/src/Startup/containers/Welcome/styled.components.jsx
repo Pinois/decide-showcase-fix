@@ -117,7 +117,7 @@ export const ProgressFill = styled.div`
 `;
 
 export const HeroActions = styled.div`
-  margin-top: 96px;
+  margin-top: 56px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -128,6 +128,11 @@ export const HeroActions = styled.div`
     align-items: center;
     width: max-content;
     max-width: 100%;
+  }
+
+  /* Sur ordinateur, le bouton garde sa largeur naturelle. */
+  @media (min-width: 1170px) {
+    align-items: flex-start;
   }
 
   @media (min-width: 1700px) {
@@ -160,7 +165,31 @@ export const HeroTitle = styled.h1`
     );
     padding: 0 6px;
     border-radius: 2px;
-    white-space: nowrap;
+    /* Une surbrillance de plusieurs mots peut passer à la ligne. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+`;
+
+export const CatalogueLink = styled.a`
+  display: inline-block;
+  margin-top: 20px;
+  margin-left: 28px;
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: ${colors.primary};
+  text-decoration: none;
+  border-bottom: 2px solid ${transparentize(0.4, colors.accent)};
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-bottom-color: ${colors.accent};
+  }
+
+  @media (max-width: 767px) {
+    display: table;
+    margin: 20px auto 0;
   }
 `;
 
@@ -187,6 +216,12 @@ export const ScrollCue = styled.a`
   ${media.greaterThan('large')`
     left: 25%;
   `}
+
+  /* Sur un écran peu haut (téléphone, ordinateur portable), le repère
+     chevaucherait le bouton et le lien du catalogue : on le masque. */
+  @media (max-height: 960px) {
+    display: none;
+  }
 
   /* Sous 1170 px, le repère passe au-dessus de la photo du diaporama :
      fond clair opaque et couleur primaire pour rester lisible sur toute image. */
