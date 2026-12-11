@@ -14,8 +14,20 @@ import FocusTarget from '@pagerland/icons/src/line/FocusTarget';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { breakpoints, colors } from '../../styles';
 import Background from '../Pricing/Background';
+
+// Le fond partagé (Pricing, Team) démarre 250 px au-dessus de la section :
+// avec overflow hidden, le haut de la vague était coupé net. Ici on le cale
+// dans la section pour que la vague s'affiche entière (au-delà du mobile).
+const AgendaBackground = styled(Background)`
+  @media (min-width: ${breakpoints.md}) {
+    && {
+      top: 0;
+      height: 100%;
+    }
+  }
+`;
 
 const SessionCard = styled(Box)`
   display: flex;
@@ -189,7 +201,7 @@ const Agenda = ({
   TextProps,
 }) => (
   <Box name={name} {...WrapperProps}>
-    <Background />
+    <AgendaBackground />
     <Container {...ContainerProps}>
       <Box {...CaptionProps} className="animate-fade-in-up">
         <Typography {...TitleProps} dangerouslySetInnerHTML={{ __html: title }} />

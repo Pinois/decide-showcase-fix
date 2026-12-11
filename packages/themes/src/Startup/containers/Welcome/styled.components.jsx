@@ -188,6 +188,31 @@ export const ScrollCue = styled.a`
     left: 25%;
   `}
 
+  /* Sous 1170 px, le repère passe au-dessus de la photo du diaporama :
+     fond clair opaque et couleur primaire pour rester lisible sur toute image. */
+  ${media.lessThan('large')`
+    opacity: ${props => (props.$cueHidden ? 0 : 1)};
+    color: ${colors.primary};
+
+    .hint {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: ${transparentize(0.1, '#fff')};
+    }
+
+    .chevron {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid ${colors.primary};
+      background: ${transparentize(0.1, '#fff')};
+      box-shadow: 0 4px 12px ${transparentize(0.8, colors.primary)};
+    }
+
+    .chevron svg {
+      fill: ${colors.primary};
+    }
+  `}
+
   ${props =>
     props.$cueHidden &&
     css`
