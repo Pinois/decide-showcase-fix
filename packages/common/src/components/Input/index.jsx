@@ -76,13 +76,17 @@ const Input = ({
           type={type}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${name}-error` : undefined}
           {...props}
         />
         {suffix}
       </InputWrapper>
 
       <Collapse isOpened={!!error}>
-        <ErrorMessage {...ErrorMessageProps}>{error}</ErrorMessage>
+        <ErrorMessage id={`${name}-error`} {...ErrorMessageProps}>
+          {error}
+        </ErrorMessage>
       </Collapse>
     </Wrapper>
   );

@@ -76,7 +76,20 @@ export const shadows = {
   secondary: `0px 24px 32px ${transparentize(0.86, colors.secondary)}`,
   accent: `0px 24px 32px ${transparentize(0.86, colors.accent)}`,
   black: `0px 24px 32px ${transparentize(0.86, colors.black)}`,
+  // Ombre unique des cartes, au repos et au survol (soulèvement de 4 px).
+  card: '0 1px 2px rgba(0, 48, 61, 0.04), 0 8px 24px rgba(0, 48, 61, 0.06)',
+  cardHover: '0 2px 4px rgba(0, 48, 61, 0.05), 0 14px 32px rgba(0, 48, 61, 0.10)',
 }
+
+// Bord commun des cartes (formations, accompagnements, FAQ, sessions).
+export const cardBorder = '1px solid rgba(0, 48, 61, 0.08)'
+export const cardLift = 'translateY(-4px)'
+
+// Anneau de focus clavier : bleu nuit sur fond clair, orange sur fond bleu nuit.
+export const focusRing = `
+  outline: 2px solid ${colors.primary};
+  outline-offset: 2px;
+`
 
 export const global = css`
   /* Animation fadeInUp pour remplacer react-reveal */
@@ -132,6 +145,51 @@ export const global = css`
         background-color: currentColor;
       }
     }
+  }
+
+  /* Titres : approche resserrée et lignes équilibrées. */
+  h1 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Focus clavier visible partout, sauf règle plus précise. */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    ${focusRing}
+  }
+
+  /* Sur fond bleu nuit, l'anneau passe en orange. */
+  .on-dark a:focus-visible,
+  .on-dark button:focus-visible {
+    outline-color: ${colors.accent};
+  }
+
+  /* Lien d'évitement : caché, visible quand il reçoit le focus. */
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background-color: ${colors.primary};
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+    outline: 2px solid ${colors.accent};
+    outline-offset: 2px;
   }
 
   .hl {

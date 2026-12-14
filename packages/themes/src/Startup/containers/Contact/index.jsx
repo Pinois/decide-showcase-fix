@@ -46,6 +46,10 @@ const FormCol = styled.div`
     box-shadow: inset 0 -1.5px 0 ${transparentize(0.7, colors.primary)};
   }
 
+  && label + div:hover {
+    box-shadow: inset 0 -1.5px 0 ${transparentize(0.5, colors.primary)};
+  }
+
   && .focused label + div {
     box-shadow: inset 0 -2px 0 ${colors.primary};
   }
@@ -83,19 +87,31 @@ const SendLink = styled.button`
   border: 0;
   border-bottom: 2px solid ${colors.primary};
   cursor: pointer;
+  transition: color 0.15s ease-out, border-color 0.15s ease-out, transform 0.15s ease-out;
 
   span {
     display: inline-block;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease-out;
   }
 
   &:hover span {
     transform: translateX(4px);
   }
 
+  &:active {
+    transform: scale(0.97);
+  }
+
+  /* Envoi en cours : couleur dédiée plutôt qu'une opacité. */
   &:disabled {
-    opacity: 0.5;
+    color: ${colors.gray[2]};
+    border-bottom-color: ${colors.gray[2]};
     cursor: default;
+    transform: none;
+  }
+
+  &:disabled span {
+    transform: none;
   }
 `;
 

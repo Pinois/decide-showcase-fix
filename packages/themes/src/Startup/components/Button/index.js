@@ -2,7 +2,7 @@ import { css } from 'styled-components';
 import { variant } from '@pagerland/common/src/utils';
 
 import { transparentize } from 'polished';
-import { borderRadius, colors, transition } from '../../styles';
+import { borderRadius, colors } from '../../styles';
 import Typography from '../Typography';
 
 export default {
@@ -18,7 +18,17 @@ export default {
     @media (max-width: 480px) {
       padding: 11px 24px 12px;
     }
-    transition: ${transition.all};
+    transition: background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out,
+      transform 0.15s ease-out;
+
+    &:focus-visible {
+      outline: 2px solid ${colors.primary};
+      outline-offset: 2px;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
 
     ${variant({
       prop: 'variant',
@@ -43,8 +53,7 @@ export default {
         color: ${colors.shades.primary[1]};
       }
 
-      &:active,
-      &:focus {
+      &:active {
         color: ${colors.shades.primary[2]};
       }
     `,
@@ -57,12 +66,11 @@ export default {
           box-shadow: 0 24px 32px ${transparentize(0.86, colors[color])};
 
           &:hover {
-            background: ${colors.shades[color][1]};
+            background: color-mix(in oklch, ${colors[color]} 88%, black);
           }
 
-          &:active,
-          &:focus {
-            background: ${colors.shades[color][2]};
+          &:active {
+            background: color-mix(in oklch, ${colors[color]} 80%, black);
             box-shadow: none;
           }
         `,

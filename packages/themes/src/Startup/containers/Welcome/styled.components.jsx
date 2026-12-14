@@ -181,7 +181,7 @@ export const CatalogueLink = styled.a`
   color: ${colors.primary};
   text-decoration: none;
   border-bottom: 2px solid ${transparentize(0.4, colors.accent)};
-  transition: border-color 0.2s ease;
+  transition: border-color 0.15s ease-out;
 
   &:hover {
     border-bottom-color: ${colors.accent};
@@ -202,14 +202,13 @@ export const ScrollCue = styled.a`
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  color: ${colors.gray[2]};
+  color: ${colors.gray[1]};
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  opacity: 0.65;
   z-index: 10;
   transition: opacity 0.3s ease, transform 0.3s ease;
 
@@ -275,7 +274,7 @@ export const ScrollCue = styled.a`
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 1.5px solid ${colors.gray[2]};
+    border: 1.5px solid ${colors.gray[1]};
     display: flex;
     align-items: center;
     justify-content: center;
@@ -283,7 +282,7 @@ export const ScrollCue = styled.a`
   }
 
   .chevron svg {
-    fill: ${colors.gray[2]};
+    fill: ${colors.gray[1]};
   }
 
   @keyframes scrollBounce {

@@ -9,7 +9,7 @@ import Container from '@pagerland/common/src/components/Container';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { cardBorder, colors, shadows } from '../../styles';
 
 // Variante 4a de docs/agenda-idees-2.html : colonne bleu nuit à gauche,
 // une ligne par formation à droite, avec son propre lien d'action.
@@ -17,8 +17,9 @@ const Panel = styled.div`
   display: grid;
   overflow: hidden;
   border-radius: 24px;
+  border: ${cardBorder};
   background-color: white;
-  box-shadow: 0 8px 24px ${transparentize(0.94, colors.primary)};
+  box-shadow: ${shadows.card};
 
   @media (min-width: 1024px) {
     grid-template-columns: 380px 1fr;
@@ -29,6 +30,11 @@ const Side = styled.div`
   padding: 40px 28px;
   background-color: ${colors.primary};
   color: white;
+
+  /* Sur fond bleu nuit, l'anneau de focus passe en orange. */
+  a:focus-visible {
+    outline-color: ${colors.accent};
+  }
 
   @media (min-width: 768px) {
     padding: 56px 48px;
@@ -133,6 +139,19 @@ const When = styled.div`
   }
 `;
 
+// Pas encore de date : une pastille discrète, le titre de la session reste en avant.
+const DatePill = styled.span`
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  background-color: rgba(0, 48, 61, 0.06);
+  color: ${colors.gray[1]};
+`;
+
 const RowTitle = styled.h3`
   margin: 0 0 4px;
   font-size: 18px;
@@ -155,19 +174,28 @@ const RowMeta = styled.p`
 
 const RowLink = styled.a`
   justify-self: start;
+  display: inline-block;
+  padding: 12px 4px;
+  margin: -12px -4px;
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
   color: ${(props) => (props.$accent ? colors.accent : colors.primary)};
 
+  transition: transform 0.15s ease-out;
+
   span {
     display: inline-block;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease-out;
   }
 
   &:hover span {
     transform: translateX(4px);
+  }
+
+  &:active {
+    transform: scale(0.97);
   }
 `;
 
@@ -236,21 +264,16 @@ const Agenda = ({
           <Rows>
             {rows.map((session) => (
               <Row key={session.title}>
-                <When>
-                  {noDates ? (
-                    <>
-                      <b>Dates</b>
-                      <span>à venir</span>
-                    </>
-                  ) : (
-                    <>
-                      <b>
-                        {session.days} {session.month.toLowerCase()}
-                      </b>
-                      <span>{session.year}</span>
-                    </>
-                  )}
-                </When>
+                {noDates ? (
+                  <DatePill>Dates à venir</DatePill>
+                ) : (
+                  <When>
+                    <b>
+                      {session.days} {session.month.toLowerCase()}
+                    </b>
+                    <span>{session.year}</span>
+                  </When>
+                )}
                 <div>
                   <RowTitle>{session.title}</RowTitle>
                   <RowText>{session.summary}</RowText>

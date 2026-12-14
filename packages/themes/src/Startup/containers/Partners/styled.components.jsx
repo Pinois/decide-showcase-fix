@@ -52,10 +52,9 @@ export const PartnerLink = styled.a`
   justify-content: center;
   width: 100%;
   text-decoration: none;
-  outline: none;
 
   &:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid ${colors.primary};
     outline-offset: 4px;
     border-radius: 4px;
   }

@@ -1,6 +1,6 @@
 import { css } from 'styled-components';
 import Typography from '../Typography';
-import { body, borderRadius, colors, transition } from '../../styles';
+import { body, borderRadius, colors } from '../../styles';
 
 export default {
   main: css`
@@ -15,12 +15,12 @@ export default {
     color: ${colors.gray[1]};
     background: none;
     border: none;
-    outline: none !important;
-    transition: ${transition.all};
+    outline: none !important; /* le focus est porté par InputWrapper */
+    transition: color 0.15s ease-out;
     -webkit-appearance: none;
 
     ::placeholder {
-      color: ${colors.gray[2]};
+      color: ${colors.gray[1]};
       opacity: 1;
     }
 
@@ -56,6 +56,24 @@ export default {
       font-family: ${body.fontFamily};
       font-size: 14px;
       color: ${colors.error};
+
+      /* Icône d'erreur devant le message. */
+      &::before {
+        content: '!';
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        color: white;
+        background-color: ${colors.error};
+      }
     `,
   },
   InputWrapper: {
@@ -66,7 +84,7 @@ export default {
       background-color: ${colors.gray[7]};
       border-radius: ${borderRadius.small}px;
       box-shadow: inset 0 0 0 1px ${colors.gray[5]};
-      transition: ${transition.all};
+      transition: box-shadow 0.15s ease-out;
 
       &::after {
         position: absolute;
@@ -79,7 +97,7 @@ export default {
         content: '';
         background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE4LjcwOTkgNy4yMUMxOC42MTcgNy4xMTYyNyAxOC41MDY0IDcuMDQxODggMTguMzg0NSA2Ljk5MTExQzE4LjI2MjcgNi45NDAzNCAxOC4xMzIgNi45MTQyIDE3Ljk5OTkgNi45MTQyQzE3Ljg2NzkgNi45MTQyIDE3LjczNzIgNi45NDAzNCAxNy42MTU0IDYuOTkxMTFDMTcuNDkzNSA3LjA0MTg4IDE3LjM4MjkgNy4xMTYyNyAxNy4yOSA3LjIxTDkuODM5OTUgMTQuNjdMNi43MDk5NSAxMS41M0M2LjYxMzQzIDExLjQzNjggNi40OTk0OSAxMS4zNjM0IDYuMzc0NjMgMTEuMzE0MkM2LjI0OTc4IDExLjI2NSA2LjExNjQ1IDExLjI0MDkgNS45ODIyNyAxMS4yNDMyQzUuODQ4MDkgMTEuMjQ1NiA1LjcxNTY4IDExLjI3NDMgNS41OTI2IDExLjMyNzhDNS40Njk1MyAxMS4zODEzIDUuMzU4MTkgMTEuNDU4NSA1LjI2NDk1IDExLjU1NUM1LjE3MTcxIDExLjY1MTUgNS4wOTg0IDExLjc2NTUgNS4wNDkxOSAxMS44OTAzQzQuOTk5OTkgMTIuMDE1MiA0Ljk3NTg2IDEyLjE0ODUgNC45NzgxOCAxMi4yODI3QzQuOTgwNSAxMi40MTY5IDUuMDA5MjMgMTIuNTQ5MyA1LjA2MjcyIDEyLjY3MjNDNS4xMTYyMiAxMi43OTU0IDUuMTkzNDMgMTIuOTA2OCA1LjI4OTk1IDEzTDkuMTI5OTUgMTYuODRDOS4yMjI5MSAxNi45MzM3IDkuMzMzNTEgMTcuMDA4MSA5LjQ1NTM3IDE3LjA1ODlDOS41NzcyMyAxNy4xMDk3IDkuNzA3OTQgMTcuMTM1OCA5LjgzOTk1IDE3LjEzNThDOS45NzE5NiAxNy4xMzU4IDEwLjEwMjcgMTcuMTA5NyAxMC4yMjQ1IDE3LjA1ODlDMTAuMzQ2NCAxNy4wMDgxIDEwLjQ1NyAxNi45MzM3IDEwLjU1IDE2Ljg0TDE4LjcwOTkgOC42OEMxOC44MTE1IDguNTg2MzYgMTguODkyNSA4LjQ3MjcgMTguOTQ3OSA4LjM0NjJDMTkuMDAzMyA4LjIxOTcxIDE5LjAzMTkgOC4wODMxIDE5LjAzMTkgNy45NDVDMTkuMDMxOSA3LjgwNjkgMTkuMDAzMyA3LjY3MDI5IDE4Ljk0NzkgNy41NDM3OUMxOC44OTI1IDcuNDE3MjkgMTguODExNSA3LjMwMzY0IDE4LjcwOTkgNy4yMVoiIGZpbGw9IiMyN0FFNjAiLz4KPC9zdmc+Cg==');
         opacity: 0;
-        transition: ${transition.all};
+        transition: opacity 0.15s ease-out;
       }
 
       .date &::after,
@@ -103,7 +121,7 @@ export default {
       }
 
       .focused & {
-        box-shadow: inset 0 0 0 2px ${colors.secondary};
+        box-shadow: inset 0 0 0 2px ${colors.primary};
       }
 
       .error & {

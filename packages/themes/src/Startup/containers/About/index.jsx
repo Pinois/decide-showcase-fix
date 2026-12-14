@@ -12,7 +12,7 @@ import Button from '@pagerland/common/src/components/Button';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { cardBorder, cardLift, colors, shadows } from '../../styles';
 
 import Background from './Background';
 
@@ -25,14 +25,14 @@ const ServiceCard = styled.article`
   padding: 40px 32px 32px;
   text-align: left;
   background-color: white;
-  border: 1px solid ${colors.gray[5]};
+  border: ${cardBorder};
   border-radius: 32px;
-  box-shadow: 0 8px 24px ${transparentize(0.94, colors.primary)};
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: ${shadows.card};
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px ${transparentize(0.88, colors.primary)};
+    transform: ${cardLift};
+    box-shadow: ${shadows.cardHover};
   }
 
   @media (max-width: 450px) {
@@ -122,6 +122,11 @@ const MethodBlock = styled.div`
   text-align: center;
   color: white;
   background: ${colors.primary} url(${(props) => props.$image}) center / cover no-repeat;
+
+  /* Sur le voile bleu nuit, l'anneau de focus passe en orange. */
+  a:focus-visible {
+    outline-color: ${colors.accent};
+  }
 
   &::before {
     content: '';

@@ -50,7 +50,7 @@ const SocialIcon = styled.a`
   border: 1px solid rgba(232, 238, 240, 0.25);
   color: ${FOOTER_HEADING};
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out;
 
   svg {
     width: 18px;
@@ -161,7 +161,7 @@ const Footer = (props) => {
   };
 
   return (
-  <Box {...WrapperProps}>
+  <Box as="footer" className="on-dark" {...WrapperProps}>
     <Container {...ContainerProps}>
       {/* Grille principale 4 colonnes */}
       <Grid {...MainGridProps}>
@@ -181,6 +181,7 @@ const Footer = (props) => {
               <StyledScrollLink
                 key={key}
                 to={item.href ? item.href.replace('#', '') : ''}
+                href={item.href || '#'}
                 spy
                 smooth
                 duration={500}

@@ -10,7 +10,9 @@ import Container from '@pagerland/common/src/components/Container';
 import { base } from '@pagerland/common/src/utils';
 
 import Typography from '../../components/Typography';
-import { colors, transition } from '../../styles';
+import { transparentize } from 'polished';
+
+import { colors } from '../../styles';
 
 export const Wrapper = styled(Box)`
   transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -35,7 +37,7 @@ export const LogoWrapper = styled.a`
 export const NavbarLink = styled(({ activeColor, ...props }) => <a {...props} />)`
   display: block;
   ${Typography.variants.body2};
-  transition: ${transition.all};
+  transition: color 0.15s ease-out;
   ${base};
 
   &.active {
@@ -44,7 +46,6 @@ export const NavbarLink = styled(({ activeColor, ...props }) => <a {...props} />
 `;
 
 export const ToggleButton = styled(HamburgerSpin)`
-  outline: none;
   ${base};
 
   & span,
@@ -57,7 +58,7 @@ export const ToggleButton = styled(HamburgerSpin)`
 export const MobileWrapper = styled(Box)`
   visibility: hidden;
   opacity: 0;
-  transition: ${transition.all};
+  transition: opacity 0.2s ease-out, visibility 0.2s ease-out, transform 0.2s ease-out;
   transform: scale(1.2);
   overflow: auto;
 
@@ -114,9 +115,24 @@ export const DesktopMenu = styled.div`
       margin: 0;
     }
 
+    /* Liens du menu : bleu nuit à 70 %, lien actif plein avec un trait orange. */
     > ul a {
       margin: 0;
+      padding: 8px 4px;
       white-space: nowrap;
+      color: ${transparentize(0.3, colors.primary)};
+      text-decoration: underline 2px transparent;
+      text-underline-offset: 8px;
+      transition: color 0.15s ease-out, text-decoration-color 0.15s ease-out;
+    }
+
+    > ul a:hover {
+      color: ${colors.primary};
+    }
+
+    > ul a.active {
+      color: ${colors.primary};
+      text-decoration-color: ${colors.accent};
     }
 
     > div {

@@ -154,7 +154,7 @@ export default {
     },
     text: {
       __html:
-        "DEC!DE <b><span class=\"hl\">forme et accompagne</span></b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
+        "DEC!DE <b>forme et accompagne</b> les organisations belges qui veulent passer de la stratégie durable aux gestes du quotidien. Fresques, nudges, parcours green-team : des formats où vos équipes agissent dès la première séance.",
     },
     actions: [
       {
@@ -274,8 +274,9 @@ export default {
       },
     ],
 
+    ctaNote: 'Devis gratuit, sans engagement',
     cta: {
-      label: 'Demander un devis gratuit',
+      label: 'Réserver un appel découverte (30 min)',
       as: 'a',
       href: 'https://calendly.com/marion-decideetvous/30min',
       target: '_blank',
@@ -424,7 +425,7 @@ export default {
     ]
   },
   team: {
-    title: 'Une équipe <span class="hl">engagée</span>',
+    title: 'Une équipe engagée',
     text: {
       __html:
         'Deux fondatrices et une ingénieure agronome, trois métiers : le nudge, la conduite du changement, la pédagogie. Vous travaillez directement avec&nbsp;nous.',
@@ -663,7 +664,7 @@ export default {
     },
     mailer: {
       title: 'Écrivez-nous',
-      cta: 'Envoyer',
+      cta: 'Envoyer le message',
       validationSchema: Yup.object({
         name: Yup.string()
           .max(25, 'Maximum 25 caractères')
@@ -841,7 +842,7 @@ export default {
     ],
   },
   faq: {
-    title: 'Vos questions, <span class="hl">nos réponses</span>',
+    title: 'Vos questions, nos réponses',
     faqs: [
       {
         question: 'Peut-on personnaliser les formations ?',

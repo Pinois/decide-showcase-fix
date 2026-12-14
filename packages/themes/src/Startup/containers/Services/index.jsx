@@ -15,7 +15,7 @@ import UsersAlt from '@pagerland/icons/src/line/UsersAlt';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { cardBorder, cardLift, colors, focusRing, shadows } from '../../styles';
 import Background from '../About/Background';
 
 const ServiceImage = styled.img`
@@ -64,12 +64,12 @@ const ServiceCard = styled(Box)`
   background-color: white;
   border-radius: 64px;
   overflow: hidden;
-  box-shadow: 0 8px 24px ${transparentize(0.92, colors.primary)};
-  border: 1px solid ${colors.gray[5]};
+  box-shadow: ${shadows.card};
+  border: ${cardBorder};
+  position: relative;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 
   /* Carte mise en avant (spectacle) : fond et bord orange léger. */
   ${(props) =>
@@ -80,15 +80,13 @@ const ServiceCard = styled(Box)`
   `}
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px ${transparentize(0.85, colors.primary)};
+    transform: ${cardLift};
+    box-shadow: ${shadows.cardHover};
   }
 
-  &:focus,
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px ${colors.shades.secondary[3]},
-      0 14px 32px ${transparentize(0.85, colors.primary)};
+  /* Le focus du bouton « En savoir plus » s'affiche sur toute la carte. */
+  &:has(:focus-visible) {
+    ${focusRing}
   }
 `;
 
@@ -118,7 +116,18 @@ const CardFooter = styled.button`
   border: none;
   cursor: pointer;
   font-family: inherit;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease-out;
+
+  /* Toute la carte est cliquable : la zone du bouton s'étend sur la carte. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
 
   &:hover {
     color: ${colors.shades.primary[1]};
@@ -130,8 +139,16 @@ const CardFooter = styled.button`
 
   span.arrow {
     display: inline-block;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease-out;
   }
+`;
+
+// Promesse sous le bouton de fin de section, comme dans le bloc méthode.
+const CtaNote = styled.p`
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: ${colors.gray[1]};
+  text-align: center;
 `;
 
 const ModalOverlay = styled.div`
@@ -184,7 +201,7 @@ const ModalCloseButton = styled.button`
   justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 48, 61, 0.15);
   z-index: 1;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease-out;
 
   &:hover {
     background-color: white;
@@ -264,7 +281,7 @@ const ModalLink = styled.a`
   font-size: 14px;
   text-decoration: none;
   border-bottom: 1px solid ${transparentize(0.7, colors.primary)};
-  transition: border-color 0.2s ease;
+  transition: border-color 0.15s ease-out;
 
   &:hover {
     border-bottom-color: ${colors.primary};
@@ -291,8 +308,12 @@ const ModalCtaPrimary = styled.a`
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
   white-space: nowrap;
+
+  &:active {
+    transform: scale(0.97);
+  }
 
   &:hover {
     background-color: ${colors.shades.primary[1]};
@@ -314,8 +335,12 @@ const ModalCtaSecondary = styled.a`
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out;
   white-space: nowrap;
+
+  &:active {
+    transform: scale(0.97);
+  }
 
   &:hover {
     border-color: ${colors.primary};
@@ -329,6 +354,7 @@ const Services = ({
   subtitle,
   text,
   cta,
+  ctaNote,
   brochure,
   services,
   WrapperProps,
@@ -388,15 +414,7 @@ const Services = ({
               $featured={service.featured}
               className={`animate-fade-in-up animate-delay-${Math.min(key + 1, 5)}`}
               width={{ _: '100%', md: 'calc(50% - 16px)', lg: 'calc(33.333% - 22px)' }}
-              onClick={() => openModal(key)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  openModal(key);
-                }
-              }}
+              as="article"
             >
               <ServiceImage src={service.icon} alt={service.alt || ''} loading="lazy" />
               <Box px="40px" pt="40px" pb="40px" display="flex" flexDirection="column" flex={1}>
@@ -421,10 +439,7 @@ const Services = ({
                 />
                 <CardFooter
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openModal(key);
-                  }}
+                  onClick={() => openModal(key)}
                 >
                   En savoir plus
                   <span className="arrow">→</span>
@@ -443,6 +458,7 @@ const Services = ({
             {cta.label}
           </Button>
         )}
+        {ctaNote && <CtaNote>{ctaNote}</CtaNote>}
         {brochure && (
           <BrochureLink
             href={brochure.href}
@@ -635,6 +651,7 @@ Services.propTypes = {
   /**
    * Cta button details
    */
+  ctaNote: PropTypes.string,
   cta: PropTypes.arrayOf(
     PropTypes.shape({
       label: PropTypes.node,

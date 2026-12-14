@@ -13,19 +13,24 @@ import AngleDown from '@pagerland/icons/src/line/AngleDown';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { cardBorder, colors, focusRing, shadows } from '../../styles';
 
 const FAQItem = styled.div`
   background-color: white;
   border-radius: 32px;
-  border: 1px solid ${colors.gray[5]};
-  box-shadow: 0 4px 14px ${transparentize(0.9, colors.primary)};
+  border: ${cardBorder};
+  box-shadow: ${shadows.card};
   overflow: hidden;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.2s ease-out, border-color 0.2s ease-out;
 
   &:hover {
-    box-shadow: 0 10px 28px ${transparentize(0.85, colors.primary)};
+    box-shadow: ${shadows.cardHover};
     border-color: ${transparentize(0.7, colors.primary)};
+  }
+
+  /* La carte coupe ce qui déborde : l'anneau de focus du bouton s'affiche sur elle. */
+  &:has(:focus-visible) {
+    ${focusRing}
   }
 
   &[data-open='true'] {
@@ -49,7 +54,11 @@ const QuestionRow = styled.button`
   font-weight: 700;
   font-size: 17px;
   line-height: 1.4;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease-out;
+
+  &:focus-visible {
+    outline: none;
+  }
 
   &:hover {
     background-color: ${transparentize(0.97, colors.primary)};
@@ -65,7 +74,7 @@ const Chevron = styled.span`
   height: 32px;
   border-radius: 50%;
   background-color: ${transparentize(0.92, colors.primary)};
-  transition: transform 0.3s ease, background-color 0.25s ease;
+  transition: transform 0.3s ease-out, background-color 0.15s ease-out;
   transform: ${({ open }) => (open ? 'rotate(180deg)' : 'rotate(0deg)')};
 
   svg {
@@ -76,7 +85,7 @@ const Chevron = styled.span`
 const AnswerWrapper = styled.div`
   display: grid;
   grid-template-rows: ${({ open }) => (open ? '1fr' : '0fr')};
-  transition: grid-template-rows 0.3s ease;
+  transition: grid-template-rows 0.3s ease-out;
 `;
 
 const AnswerInner = styled.div`
@@ -132,6 +141,9 @@ const FAQ = ({
                 className={`animate-fade-in-up animate-delay-${Math.min(index + 1, 5)}`}
               >
                 <QuestionRow
+                  type="button"
+                  id={`faq-question-${index}`}
+                  aria-controls={`faq-answer-${index}`}
                   onClick={() => toggleItem(index)}
                   aria-expanded={isOpen}
                 >
@@ -140,7 +152,13 @@ const FAQ = ({
                     <AngleDown width={16} height={16} />
                   </Chevron>
                 </QuestionRow>
-                <AnswerWrapper open={isOpen} aria-hidden={!isOpen}>
+                <AnswerWrapper
+                  id={`faq-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${index}`}
+                  open={isOpen}
+                  aria-hidden={!isOpen}
+                >
                   <AnswerInner>
                     <AnswerText>{faq.answer}</AnswerText>
                   </AnswerInner>

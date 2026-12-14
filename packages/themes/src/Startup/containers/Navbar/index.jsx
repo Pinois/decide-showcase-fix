@@ -76,7 +76,7 @@ const Navbar = ({
         <List {...LinksWrapperProps}>
           {links.map(({ label, ...link }, i) => (
             <List.Item key={i}>
-              <NavbarLink {...LinkProps} onClick={onClick} {...link}>
+              <NavbarLink {...LinkProps} onClick={onClick} href={`#${link.to}`} {...link}>
                 {label}
               </NavbarLink>
             </List.Item>
@@ -127,7 +127,7 @@ const Navbar = ({
         <MobileLinks>
           {links.map(({ label, ...link }, i) => (
             <li key={i}>
-              <MobileLink {...LinkProps} onClick={onClose} {...link}>
+              <MobileLink {...LinkProps} onClick={onClose} href={`#${link.to}`} {...link}>
                 {label}
                 <ArrowRight width={28} height={28} aria-hidden="true" />
               </MobileLink>
