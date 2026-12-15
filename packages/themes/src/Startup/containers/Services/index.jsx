@@ -15,14 +15,62 @@ import UsersAlt from '@pagerland/icons/src/line/UsersAlt';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { cardBorder, cardLift, colors, focusRing, shadows } from '../../styles';
+import { cardBorder, cardLift, colors, focusRing, shadows, tapTarget } from '../../styles';
 import Background from '../About/Background';
 
+// Image à ratio fixe : 5:4 comme la prod en desktop, 16:10 sur téléphone.
 const ServiceImage = styled.img`
   display: block;
   width: 100%;
-  height: 320px;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
+
+  @media (min-width: 768px) {
+    aspect-ratio: 5 / 4;
+  }
+`;
+
+/*
+ * Grille des cartes, comme la prod : 1 colonne, 2 dès 768 px, 3 dès 1170 px,
+ * dernière rangée centrée. Dès 2 colonnes, grid-auto-rows: 1fr donne la même
+ * hauteur à toutes les cartes, d'une rangée à l'autre. Sur une seule colonne,
+ * chaque carte garde sa hauteur : pas de vide à défiler.
+ */
+const CardGrid = styled.div`
+  display: grid;
+  gap: 24px;
+  margin-bottom: 48px;
+
+  @media (min-width: 768px) {
+    gap: 32px;
+    margin-bottom: 64px;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(4, 1fr);
+
+    > * {
+      grid-column: span 2;
+    }
+
+    > :last-child:nth-child(odd) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  @media (min-width: 1170px) {
+    grid-template-columns: repeat(6, 1fr);
+
+    > :last-child:nth-child(odd) {
+      grid-column: auto / span 2;
+    }
+
+    > :nth-child(3n + 1):nth-last-child(2) {
+      grid-column: 2 / span 2;
+    }
+
+    > :nth-child(3n + 1):last-child {
+      grid-column: 3 / span 2;
+    }
+  }
 `;
 
 // Ligne de faits sous le titre : format, durée, taille du groupe.
@@ -46,6 +94,7 @@ const CardBadge = styled.span`
 
 // Lien texte sous le bouton de fin de section, vers la brochure PDF.
 const BrochureLink = styled.a`
+  ${tapTarget}
   display: table;
   margin: 20px auto 0;
   padding-bottom: 2px;
@@ -60,7 +109,7 @@ const BrochureLink = styled.a`
   }
 `;
 
-const ServiceCard = styled(Box)`
+const ServiceCard = styled.article`
   background-color: white;
   border-radius: 64px;
   overflow: hidden;
@@ -84,6 +133,11 @@ const ServiceCard = styled(Box)`
     box-shadow: ${shadows.cardHover};
   }
 
+  /* Sur téléphone, un rayon de 64 px mangerait les coins de la carte. */
+  @media (max-width: 599px) {
+    border-radius: 32px;
+  }
+
   /* Le focus du bouton « En savoir plus » s'affiche sur toute la carte. */
   &:has(:focus-visible) {
     ${focusRing}
@@ -105,10 +159,8 @@ const CardFooter = styled.button`
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  padding-top: 24px;
-  padding-bottom: 0;
-  padding-left: 0;
-  padding-right: 0;
+  /* Zone tactile de 44 px au moins ; le padding bas de la carte compense. */
+  padding: 24px 8px 12px;
   font-size: 14px;
   font-weight: 700;
   color: ${colors.primary};
@@ -400,24 +452,23 @@ const Services = ({
           {subtitle && <Subtitle>{subtitle}</Subtitle>}
           <Typography {...TextProps} dangerouslySetInnerHTML={text} />
         </Box>
-        <Box
-          display="flex"
-          flexWrap="wrap"
-          justifyContent="center"
-          style={{ gap: '32px' }}
-          mb={5}
-        >
+        <CardGrid>
           {services.map((service, key) => (
             <ServiceCard
               {...ServiceItemProps}
               key={key}
               $featured={service.featured}
               className={`animate-fade-in-up animate-delay-${Math.min(key + 1, 5)}`}
-              width={{ _: '100%', md: 'calc(50% - 16px)', lg: 'calc(33.333% - 22px)' }}
-              as="article"
             >
               <ServiceImage src={service.icon} alt={service.alt || ''} loading="lazy" />
-              <Box px="40px" pt="40px" pb="40px" display="flex" flexDirection="column" flex={1}>
+              <Box
+                px={{ _: '24px', md: '40px' }}
+                pt={{ _: '28px', md: '40px' }}
+                pb={{ _: '12px', md: '28px' }}
+                display="flex"
+                flexDirection="column"
+                flex={1}
+              >
                 {service.badge && <CardBadge>{service.badge}</CardBadge>}
                 <Typography {...ServiceTitleProps}>
                   {service.title}
@@ -447,7 +498,7 @@ const Services = ({
               </Box>
             </ServiceCard>
           ))}
-        </Box>
+        </CardGrid>
         {cta && (
           <Button
             {...CtaProps}

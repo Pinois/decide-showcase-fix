@@ -26,10 +26,20 @@ export const MemberImageWrapper = styled(Box)`
   box-shadow: 0 12px 28px ${transparentize(0.84, colors.primary)};
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  /* Téléphone : portrait 4:5 de 320 px au plus, centré. */
+  @media (max-width: 599px) {
+    max-width: 320px;
+    aspect-ratio: 4 / 5;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 32px;
   }
 `;
 

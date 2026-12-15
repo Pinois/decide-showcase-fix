@@ -13,6 +13,18 @@ export const LogoGrid = styled.ul`
   padding: 0;
   list-style: none;
 
+  /* Téléphone : 3 logos par ligne, 2 rangées au plus ; la ligne secondaire
+     disparaît, la phrase « Et une douzaine d'autres » couvre le reste. */
+  @media (max-width: 599px) {
+    display: ${props => (props.$small ? 'none' : 'grid')};
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+
+    > li:nth-child(n + 7) {
+      display: none;
+    }
+  }
+
   @media (min-width: 1024px) {
     grid-template-columns: repeat(${props => (props.$small ? 10 : 8)}, minmax(0, 1fr));
     gap: ${props => (props.$small ? '24px' : '40px')};
@@ -62,6 +74,11 @@ export const PartnerLink = styled.a`
 
 export const OthersText = styled.p`
   margin: 48px 0 20px;
+
+  @media (max-width: 599px) {
+    margin: 32px 0 0;
+  }
+
   font-size: 15px;
   color: ${colors.gray[1]};
 `;

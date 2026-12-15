@@ -85,6 +85,22 @@ export const shadows = {
 export const cardBorder = '1px solid rgba(0, 48, 61, 0.08)'
 export const cardLift = 'translateY(-4px)'
 
+// Zone tactile de 44 px de haut sans changer le rendu du lien : un pseudo-élément
+// invisible déborde autour du texte. Le parent doit pouvoir accueillir position: relative.
+export const tapTarget = `
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    right: -4px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+`
+
 // Anneau de focus clavier : bleu nuit sur fond clair, orange sur fond bleu nuit.
 export const focusRing = `
   outline: 2px solid ${colors.primary};
@@ -145,6 +161,11 @@ export const global = css`
         background-color: currentColor;
       }
     }
+  }
+
+  /* Cibles d'ancre : le titre ne passe pas sous l'en-tête fixe (65 px). */
+  [id] {
+    scroll-margin-top: 80px;
   }
 
   /* Titres : approche resserrée et lignes équilibrées. */

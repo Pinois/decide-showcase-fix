@@ -176,12 +176,12 @@ Welcome.propTypes = {
 
 Welcome.defaultProps = {
   LogoProps: {
-    style: { width: 180, marginBottom: 56 },
+    style: { width: 180 },
   },
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
-    fontSize: { _: '17px', lg: '20px' },
+    fontSize: '20px',
     lineHeight: 1.7,
     mb: 0,
   },

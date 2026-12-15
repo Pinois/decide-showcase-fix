@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 import media from 'styled-media-query';
 import { transparentize } from 'polished';
-import { colors } from '../../styles';
+import { colors, tapTarget } from '../../styles';
 
 export const HeroWrapper = styled.div`
   position: relative;
@@ -22,6 +22,10 @@ export const HeroLeft = styled.div`
   width: 100%;
   padding: 56px 24px;
 
+  @media (max-width: 599px) {
+    padding-top: 32px;
+  }
+
   ${media.greaterThan('medium')`
     padding: 80px 48px;
   `}
@@ -41,6 +45,31 @@ export const HeroLeftInner = styled.div`
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
+
+  > :first-child {
+    margin-bottom: 56px;
+  }
+
+  /* Téléphone : intro et espacements plus compacts, le bouton remonte dans
+     le premier écran (vérifié à 390 x 667). */
+  @media (max-width: 599px) {
+    && > :first-child {
+      margin-bottom: 32px;
+    }
+
+    && > h1 {
+      margin-bottom: 24px;
+    }
+
+    && > p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    && > p + div {
+      margin-top: 32px;
+    }
+  }
 
   ${media.greaterThan('large')`
     margin: 0;
@@ -172,6 +201,7 @@ export const HeroTitle = styled.h1`
 `;
 
 export const CatalogueLink = styled.a`
+  ${tapTarget}
   display: inline-block;
   margin-top: 20px;
   margin-left: 28px;
@@ -218,7 +248,7 @@ export const ScrollCue = styled.a`
 
   /* Sur un écran peu haut (téléphone, ordinateur portable), le repère
      chevaucherait le bouton et le lien du catalogue : on le masque. */
-  @media (max-height: 960px) {
+  @media (max-height: 960px), (max-width: 599px) {
     display: none;
   }
 

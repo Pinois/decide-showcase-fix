@@ -76,18 +76,33 @@ const FormTitle = styled.h3`
   color: ${colors.primary};
 `;
 
+// Seul bouton du formulaire : plein, bleu nuit (l'orange reste à « Réserver un appel »),
+// pleine largeur et 48 px de haut sur téléphone.
 const SendLink = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
   margin-top: 28px;
-  padding: 0 0 2px;
+  padding: 0 32px;
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
-  color: ${colors.primary};
-  background: none;
+  color: white;
+  background-color: ${colors.primary};
   border: 0;
-  border-bottom: 2px solid ${colors.primary};
+  border-radius: 999px;
   cursor: pointer;
-  transition: color 0.15s ease-out, border-color 0.15s ease-out, transform 0.15s ease-out;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, transform 0.15s ease-out;
+
+  @media (max-width: 599px) {
+    width: 100%;
+  }
+
+  &:hover {
+    background-color: color-mix(in oklch, ${colors.primary} 85%, white);
+  }
 
   span {
     display: inline-block;
@@ -102,10 +117,10 @@ const SendLink = styled.button`
     transform: scale(0.97);
   }
 
-  /* Envoi en cours : couleur dédiée plutôt qu'une opacité. */
+  /* Envoi en cours : couleurs dédiées plutôt qu'une opacité. */
   &:disabled {
     color: ${colors.gray[2]};
-    border-bottom-color: ${colors.gray[2]};
+    background-color: ${colors.gray[5]};
     cursor: default;
     transform: none;
   }

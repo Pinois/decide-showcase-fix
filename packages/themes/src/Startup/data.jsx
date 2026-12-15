@@ -703,12 +703,15 @@ export default {
         {
           name: 'name',
           label: 'Nom',
+          autoComplete: 'name',
           placeholder: 'Martine Dupont',
           initialValue: '',
         },
         {
           name: 'email',
           label: 'E-mail',
+          autoComplete: 'email',
+          inputMode: 'email',
           placeholder: 'martine.dupont@email.com',
           type: 'email',
           initialValue: '',

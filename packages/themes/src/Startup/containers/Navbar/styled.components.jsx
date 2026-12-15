@@ -68,6 +68,8 @@ export const MobileWrapper = styled(Box)`
       opacity: 1;
       visibility: visible;
       transform: scale(1);
+      /* Visible tout de suite à l'ouverture, pour recevoir le focus. */
+      transition: opacity 0.2s ease-out, visibility 0s, transform 0.2s ease-out;
     `}
 `;
 
@@ -180,6 +182,10 @@ export const BurgerSlot = styled.div`
 `;
 
 export const MobilePanel = styled(MobileWrapper)`
+  /* Hauteur de l'écran visible, barres de Safari déduites. */
+  height: 100vh;
+  height: 100dvh;
+
   ${desktop} {
     display: none;
   }
@@ -218,12 +224,11 @@ export const MobileLink = styled(NavbarLink)`
     align-items: center;
     justify-content: space-between;
     margin: 0;
-    padding: 14px 0;
-    font-size: 30px;
+    padding: 12px 0;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.25;
     color: ${colors.primary};
-    border-bottom: 1px solid ${colors.gray[5]};
     cursor: pointer;
   }
 
@@ -238,8 +243,8 @@ export const MobileLink = styled(NavbarLink)`
 
   ${tablet} {
     && {
-      padding: 18px 0;
-      font-size: 44px;
+      padding: 14px 0;
+      font-size: 32px;
     }
   }
 `;
@@ -248,7 +253,7 @@ export const MobileFoot = styled.div`
   display: grid;
   gap: 20px;
   margin-top: auto;
-  padding: 32px 24px;
+  padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
 
   > a {
     display: block;
@@ -266,7 +271,7 @@ export const MobileFoot = styled.div`
   }
 
   ${tablet} {
-    padding: 40px 48px 48px;
+    padding: 40px 48px calc(48px + env(safe-area-inset-bottom));
 
     > a {
       font-size: 17px;

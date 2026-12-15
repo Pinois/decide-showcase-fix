@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
 import { Link } from 'react-scroll';
@@ -37,6 +37,32 @@ import {
   Wrapper,
 } from './styled.components';
 import { zIndex } from '../../styles';
+
+const MOBILE_MENU_ID = 'menu-mobile';
+
+// Menu mobile ouvert : focus sur le premier lien, Échap ferme et rend le focus au bouton.
+const MobileMenuFocus = ({ isOpen, onClose }) => {
+  // onClose change à chaque rendu : on le garde dans une ref pour ne pas refocaliser.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const panel = document.getElementById(MOBILE_MENU_ID);
+    const first = panel && panel.querySelector('ul a');
+    if (first) first.focus();
+
+    const handleKey = (e) => {
+      if (e.key !== 'Escape') return;
+      closeRef.current();
+      const burger = document.querySelector(`[aria-controls="${MOBILE_MENU_ID}"]`);
+      if (burger) burger.focus();
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen]);
+  return null;
+};
 
 const Navbar = ({
   WrapperProps,
@@ -121,7 +147,14 @@ const Navbar = ({
             <Logo />
           </LogoWrapper>
         )}
-        <ToggleButton isActive={isOpen} toggleButton={onToggle} {...MobileMenuToggleProps} />
+        <ToggleButton
+          isActive={isOpen}
+          toggleButton={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={MOBILE_MENU_ID}
+          aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          {...MobileMenuToggleProps}
+        />
       </MobileTop>
       {links && (
         <MobileLinks>
@@ -171,7 +204,8 @@ const Navbar = ({
   return (
     <NavbarWrapper
       rwdMenu={({ onToggle, isOpen, onClose }) => (
-        <MobilePanel isActive={isOpen} {...MobileMenuProps}>
+        <MobilePanel id={MOBILE_MENU_ID} isActive={isOpen} {...MobileMenuProps}>
+          <MobileMenuFocus isOpen={isOpen} onClose={onClose} />
           {mobileMenu(onToggle, isOpen, onClose)}
         </MobilePanel>
       )}
@@ -187,7 +221,14 @@ const Navbar = ({
               )}
               <DesktopMenu {...MenuItemsListProps}>{menu(onClose)}</DesktopMenu>
               <BurgerSlot>
-                <ToggleButton isActive={isOpen} toggleButton={onToggle} {...ToggleButtonProps} />
+                <ToggleButton
+                  isActive={isOpen}
+                  toggleButton={onToggle}
+                  aria-expanded={isOpen}
+                  aria-controls={MOBILE_MENU_ID}
+                  aria-label="Ouvrir le menu"
+                  {...ToggleButtonProps}
+                />
               </BurgerSlot>
             </NavRow>
           </NavContainer>
