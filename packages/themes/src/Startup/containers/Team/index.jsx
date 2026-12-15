@@ -128,6 +128,8 @@ Team.defaultProps = {
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
+    maxWidth: 760,
+    mx: 'auto',
     mb: 4,
   },
   TeamGridProps: {

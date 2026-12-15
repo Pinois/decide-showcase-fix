@@ -1,5 +1,5 @@
 import { css } from 'styled-components';
-import { body, colors, transition } from '../../styles';
+import { body, colors } from '../../styles';
 
 import Typography from '../Typography';
 
@@ -16,7 +16,7 @@ export default {
       border-radius: 4px;
       box-shadow: inset 0 0 0 1px
         ${props => (props.color ? colors[props.color] || props.color : colors.gray[3])};
-      transition: ${transition.all};
+      transition: box-shadow 0.15s ease-out, background-color 0.15s ease-out;
 
       input:active + & {
         box-shadow: inset 0 0 0 1px

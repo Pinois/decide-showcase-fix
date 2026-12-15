@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import Img from '@pagerland/common/src/components/Img';
 import { base } from '@pagerland/common/src/utils';
-import { borderRadius, transition } from '../../styles';
+import { borderRadius } from '../../styles';
 
 export const Wrapper = styled.div`
   position: relative;
@@ -24,7 +24,7 @@ export const Image = styled(Img)`
   z-index: 1;
   width: 100%;
   height: 100%;
-  transition: ${transition.all};
+  transition: transform 0.2s ease-out;
 
   ${Wrapper}:hover & {
     transform: scale(1.1) rotate(-1deg);

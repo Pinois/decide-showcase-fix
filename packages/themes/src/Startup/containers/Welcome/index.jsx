@@ -20,6 +20,7 @@ import {
   HeroRight,
   HeroTitle,
   HeroActions,
+  CatalogueLink,
   ScrollCue,
 } from './styled.components';
 
@@ -29,6 +30,7 @@ const Welcome = ({
   text,
   images,
   actions,
+  catalogue,
   TextProps,
   LogoProps,
 }) => {
@@ -116,6 +118,18 @@ const Welcome = ({
                 );
               })}
             </HeroActions>
+            {catalogue && (
+              <CatalogueLink
+                href={catalogue.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={animCls(4)}
+                style={hideStyle}
+                onClick={() => track('brochure_download', { source: 'hero' })}
+              >
+                {catalogue.label}
+              </CatalogueLink>
+            )}
           </HeroLeftInner>
         </HeroLeft>
         <HeroRight className={animCls(5)} style={hideStyle}>
@@ -154,16 +168,20 @@ Welcome.propTypes = {
       label: PropTypes.node,
     })
   ),
+  catalogue: PropTypes.shape({
+    label: PropTypes.node,
+    href: PropTypes.string,
+  }),
 };
 
 Welcome.defaultProps = {
   LogoProps: {
-    style: { width: 180, marginBottom: 80 },
+    style: { width: 180 },
   },
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
-    fontSize: { _: '17px', lg: '20px' },
+    fontSize: '20px',
     lineHeight: 1.7,
     mb: 0,
   },

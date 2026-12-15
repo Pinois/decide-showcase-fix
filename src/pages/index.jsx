@@ -21,7 +21,6 @@ import preview from '@pagerland/themes/src/Startup/assets/preview.png';
 
 import SEO from '../components/SEO';
 import Partners from '@pagerland/themes/src/Startup/containers/Partners';
-import data from '@pagerland/themes/src/Startup/data';
 
 const Startup = ({url}) => (
   <Theme>
@@ -42,27 +41,24 @@ const Startup = ({url}) => (
       ></script>
     </Helmet>
     <SEO title="DEC!DE" />
+    <a className="skip-link" href="#content">
+      Aller au contenu
+    </a>
     <div style={{position: 'fixed', top: 0, left: 0, right: 0, zIndex: 999}}>
       <Navbar />
     </div>
-    <Welcome name="" />
-    <Partners name="partners" WrapperProps={{ pt: { _: 100, lg: 100 }, pb: 40 }} />
-    <Partners
-      name="partners-secondary"
-      list="secondary"
-      reverse
-      title=""
-      partners={data.partnersSecondary.partners}
-      WrapperProps={{ pt: 40, pb: { _: 100, lg: 100 } }}
-    />
-    <Services name="services" />
-    <Agenda name="agenda" />
-    <About name="about" />
-    {/* <Testimonials name="testimonials" /> // TODO: En attente des vrais témoignages */}
-    <Team name="team" />
-    <FAQ name="faq" />
-    {/* <Blog name="blog" /> */}
-    <Contact name="contact" />
+    <main id="content">
+      <Welcome name="" />
+      <Partners name="partners" />
+      <Services name="services" />
+      <Agenda name="agenda" />
+      <About name="about" />
+      {/* <Testimonials name="testimonials" /> // TODO: En attente des vrais témoignages */}
+      <Team name="team" />
+      <FAQ name="faq" />
+      {/* <Blog name="blog" /> */}
+      <Contact name="contact" />
+    </main>
     <Footer />
   </Theme>
 );

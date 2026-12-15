@@ -4,8 +4,8 @@ module.exports = {
   siteMetadata: {
     title: 'DEC!DE',
     description:
-      'DEC!DE ASBL accompagne les entreprises belges dans leur transition écologique. Formations RSE, Fresque du Climat, Nudge et accompagnement ESG à Bruxelles et en Belgique.',
-    author: 'DEC!DE ASBL',
+      'DEC!DE forme et accompagne les organisations belges pour que vos collègues embarquent dans la transition : fresques, nudges, parcours green-team.',
+    author: 'DEC!DE',
     siteUrl: 'https://decideetvous.com',
   },
   pathPrefix: process.env.GATSBY_APP_DIR || '',

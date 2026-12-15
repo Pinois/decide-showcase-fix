@@ -18,6 +18,7 @@ import { track } from '@pagerland/common/src/utils/track';
 import Logo from '../../components/Logo';
 
 import data from '../../data';
+import { tapTarget } from '../../styles';
 
 const FOOTER_HEADING = '#E8EEF0';
 const FOOTER_BODY = '#A8B7BD';
@@ -31,6 +32,7 @@ const WhiteLogo = styled(Logo)`
 `;
 
 const InlineCredit = styled.a`
+  ${tapTarget}
   color: inherit;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -44,13 +46,13 @@ const SocialIcon = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(232, 238, 240, 0.25);
   color: ${FOOTER_HEADING};
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out;
 
   svg {
     width: 18px;
@@ -84,10 +86,21 @@ const CopyIcon = ({ size = 12, ...props }) => (
   </svg>
 );
 
+// Liens « Naviguer » : 44 px de haut, sur deux colonnes sous 600 px.
+const NavLinks = styled.div`
+  display: grid;
+  column-gap: 24px;
+
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr 1fr;
+  }
+`;
+
 const StyledScrollLink = styled(ScrollLink)`
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: ${FOOTER_BODY};
-  margin-bottom: 8px;
   text-decoration: none;
   cursor: pointer;
   font-size: 14px;
@@ -100,8 +113,12 @@ const StyledScrollLink = styled(ScrollLink)`
 const CopyButton = styled.button`
   background: none;
   border: none;
-  padding: 4px;
-  margin-left: 8px;
+  /* Bouton de 44 px ; la marge négative garde l'icône au même endroit. */
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0 -12px 0 -4px;
   cursor: pointer;
   color: ${FOOTER_BODY};
   opacity: 0.6;
@@ -161,7 +178,7 @@ const Footer = (props) => {
   };
 
   return (
-  <Box {...WrapperProps}>
+  <Box as="footer" className="on-dark" {...WrapperProps}>
     <Container {...ContainerProps}>
       {/* Grille principale 4 colonnes */}
       <Grid {...MainGridProps}>
@@ -177,10 +194,12 @@ const Footer = (props) => {
         {company && company.length > 0 && (
           <Box {...ColumnProps}>
             <Typography {...ColumnTitleProps}>Naviguer</Typography>
+            <NavLinks>
             {company.map((item, key) => (
               <StyledScrollLink
                 key={key}
                 to={item.href ? item.href.replace('#', '') : ''}
+                href={item.href || '#'}
                 spy
                 smooth
                 duration={500}
@@ -189,6 +208,7 @@ const Footer = (props) => {
                 {item.label}
               </StyledScrollLink>
             ))}
+            </NavLinks>
           </Box>
         )}
 
@@ -245,8 +265,16 @@ const Footer = (props) => {
         </Box>
 
         {/* Colonne Suivez-nous */}
-        <Box {...ColumnProps}>
-          <Typography {...ColumnTitleProps}>Suivez-nous</Typography>
+        {/* Sur téléphone, le titre et les icônes tiennent sur une ligne. */}
+        <Box
+          {...ColumnProps}
+          display={{ _: 'flex', md: 'block' }}
+          alignItems="center"
+          justifyContent="space-between"
+        >
+          <Typography {...ColumnTitleProps} mb={{ _: 0, md: 3 }}>
+            Suivez-nous
+          </Typography>
           {socialLinks && socialLinks.length > 0 && (
             <Box {...SocialLinksProps}>
               {socialLinks.map((social, key) => {
@@ -270,7 +298,8 @@ const Footer = (props) => {
 
       {/* Bandeau Conseil d'Administration */}
       {administration && administration.members && administration.members.length > 0 && (
-        <Box {...AdminBannerProps}>
+        // Ancre visée par le lien de la section Équipe ; la marge évite la barre fixe.
+        <Box {...AdminBannerProps} id="conseil-administration" style={{ scrollMarginTop: 96 }}>
           <Typography {...AdminBannerTitleProps}>
             {administration.title || "Conseil d'administration"}
           </Typography>
@@ -347,7 +376,7 @@ Footer.defaultProps = {
     bg: 'primary',
     color: FOOTER_HEADING,
     pt: {
-      _: '48px',
+      _: '40px',
       lg: '96px',
     },
     pb: {
@@ -362,12 +391,12 @@ Footer.defaultProps = {
       md: '1fr 1fr',
       lg: '1.5fr 1fr 1fr 1fr',
     },
-    gridGap: { _: '24px', md: '40px' },
+    gridGap: { _: '20px', md: '40px' },
     mb: { _: 3, lg: 5 },
   },
   ColumnProps: {
     mb: {
-      _: 3,
+      _: 0,
       lg: 0,
     },
   },
@@ -417,7 +446,7 @@ Footer.defaultProps = {
   ContactItemProps: {
     display: 'flex',
     alignItems: 'center',
-    mb: 2,
+    minHeight: '44px',
   },
   ContactIconProps: {
     color: FOOTER_BODY,
@@ -426,6 +455,9 @@ Footer.defaultProps = {
   },
   ContactTextProps: {
     variant: 'body2',
+    display: 'flex',
+    alignItems: 'center',
+    alignSelf: 'stretch',
     color: FOOTER_BODY,
     textDecoration: 'none',
     '&:hover': {
@@ -440,7 +472,9 @@ Footer.defaultProps = {
   },
   AdminMemberProps: {
     color: FOOTER_BODY,
-    style: { whiteSpace: 'nowrap', fontSize: '14px', lineHeight: 1.6 },
+    fontSize: { _: '13px', md: '14px' },
+    lineHeight: 1.5,
+    style: { whiteSpace: 'nowrap' },
   },
   AdminBannerProps: {
     pt: { _: 3, md: 3 },
@@ -483,6 +517,7 @@ Footer.defaultProps = {
   CopyrightProps: {
     variant: 'body2',
     color: FOOTER_BODY,
+    fontSize: { _: '13px', md: '14px' },
   },
   LegalLinksProps: {
     display: 'flex',
@@ -494,6 +529,8 @@ Footer.defaultProps = {
   LegalLinkProps: {
     as: 'a',
     variant: 'body2',
+    fontSize: { _: '13px', md: '14px' },
+    py: { _: '12px', md: 0 },
     color: FOOTER_BODY,
     textDecoration: 'none',
     '&:hover': {

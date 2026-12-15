@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 import media from 'styled-media-query';
 import { transparentize } from 'polished';
-import { colors } from '../../styles';
+import { colors, tapTarget } from '../../styles';
 
 export const HeroWrapper = styled.div`
   position: relative;
@@ -22,6 +22,10 @@ export const HeroLeft = styled.div`
   width: 100%;
   padding: 56px 24px;
 
+  @media (max-width: 599px) {
+    padding-top: 32px;
+  }
+
   ${media.greaterThan('medium')`
     padding: 80px 48px;
   `}
@@ -41,6 +45,31 @@ export const HeroLeftInner = styled.div`
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
+
+  > :first-child {
+    margin-bottom: 56px;
+  }
+
+  /* Téléphone : intro et espacements plus compacts, le bouton remonte dans
+     le premier écran (vérifié à 390 x 667). */
+  @media (max-width: 599px) {
+    && > :first-child {
+      margin-bottom: 32px;
+    }
+
+    && > h1 {
+      margin-bottom: 24px;
+    }
+
+    && > p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    && > p + div {
+      margin-top: 32px;
+    }
+  }
 
   ${media.greaterThan('large')`
     margin: 0;
@@ -117,7 +146,7 @@ export const ProgressFill = styled.div`
 `;
 
 export const HeroActions = styled.div`
-  margin-top: 96px;
+  margin-top: 56px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -128,6 +157,11 @@ export const HeroActions = styled.div`
     align-items: center;
     width: max-content;
     max-width: 100%;
+  }
+
+  /* Sur ordinateur, le bouton garde sa largeur naturelle. */
+  @media (min-width: 1170px) {
+    align-items: flex-start;
   }
 
   @media (min-width: 1700px) {
@@ -160,7 +194,32 @@ export const HeroTitle = styled.h1`
     );
     padding: 0 6px;
     border-radius: 2px;
-    white-space: nowrap;
+    /* Une surbrillance de plusieurs mots peut passer à la ligne. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+`;
+
+export const CatalogueLink = styled.a`
+  ${tapTarget}
+  display: inline-block;
+  margin-top: 20px;
+  margin-left: 28px;
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: ${colors.primary};
+  text-decoration: none;
+  border-bottom: 2px solid ${transparentize(0.4, colors.accent)};
+  transition: border-color 0.15s ease-out;
+
+  &:hover {
+    border-bottom-color: ${colors.accent};
+  }
+
+  @media (max-width: 767px) {
+    display: table;
+    margin: 20px auto 0;
   }
 `;
 
@@ -173,19 +232,49 @@ export const ScrollCue = styled.a`
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  color: ${colors.gray[2]};
+  color: ${colors.gray[1]};
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  opacity: 0.65;
   z-index: 10;
   transition: opacity 0.3s ease, transform 0.3s ease;
 
   ${media.greaterThan('large')`
     left: 25%;
+  `}
+
+  /* Sur un écran peu haut (téléphone, ordinateur portable), le repère
+     chevaucherait le bouton et le lien du catalogue : on le masque. */
+  @media (max-height: 960px), (max-width: 599px) {
+    display: none;
+  }
+
+  /* Sous 1170 px, le repère passe au-dessus de la photo du diaporama :
+     fond clair opaque et couleur primaire pour rester lisible sur toute image. */
+  ${media.lessThan('large')`
+    opacity: ${props => (props.$cueHidden ? 0 : 1)};
+    color: ${colors.primary};
+
+    .hint {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: ${transparentize(0.1, '#fff')};
+    }
+
+    .chevron {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid ${colors.primary};
+      background: ${transparentize(0.1, '#fff')};
+      box-shadow: 0 4px 12px ${transparentize(0.8, colors.primary)};
+    }
+
+    .chevron svg {
+      fill: ${colors.primary};
+    }
   `}
 
   ${props =>
@@ -215,7 +304,7 @@ export const ScrollCue = styled.a`
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 1.5px solid ${colors.gray[2]};
+    border: 1.5px solid ${colors.gray[1]};
     display: flex;
     align-items: center;
     justify-content: center;
@@ -223,7 +312,7 @@ export const ScrollCue = styled.a`
   }
 
   .chevron svg {
-    fill: ${colors.gray[2]};
+    fill: ${colors.gray[1]};
   }
 
   @keyframes scrollBounce {

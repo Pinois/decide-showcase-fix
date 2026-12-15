@@ -15,32 +15,132 @@ import UsersAlt from '@pagerland/icons/src/line/UsersAlt';
 import { track } from '@pagerland/common/src/utils/track';
 
 import data from '../../data';
-import { colors } from '../../styles';
+import { cardBorder, cardLift, colors, focusRing, shadows, tapTarget } from '../../styles';
 import Background from '../About/Background';
 
-const ServiceImage = styled(Box)``;
+// Image à ratio fixe : 5:4 comme la prod en desktop, 16:10 sur téléphone.
+const ServiceImage = styled.img`
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 
-const ServiceCard = styled(Box)`
+  @media (min-width: 768px) {
+    aspect-ratio: 5 / 4;
+  }
+`;
+
+/*
+ * Grille des cartes, comme la prod : 1 colonne, 2 dès 768 px, 3 dès 1170 px,
+ * dernière rangée centrée. Dès 2 colonnes, grid-auto-rows: 1fr donne la même
+ * hauteur à toutes les cartes, d'une rangée à l'autre. Sur une seule colonne,
+ * chaque carte garde sa hauteur : pas de vide à défiler.
+ */
+const CardGrid = styled.div`
+  display: grid;
+  gap: 24px;
+  margin-bottom: 48px;
+
+  @media (min-width: 768px) {
+    gap: 32px;
+    margin-bottom: 64px;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(4, 1fr);
+
+    > * {
+      grid-column: span 2;
+    }
+
+    > :last-child:nth-child(odd) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  @media (min-width: 1170px) {
+    grid-template-columns: repeat(6, 1fr);
+
+    > :last-child:nth-child(odd) {
+      grid-column: auto / span 2;
+    }
+
+    > :nth-child(3n + 1):nth-last-child(2) {
+      grid-column: 2 / span 2;
+    }
+
+    > :nth-child(3n + 1):last-child {
+      grid-column: 3 / span 2;
+    }
+  }
+`;
+
+// Ligne de faits sous le titre : format, durée, taille du groupe.
+const CardFacts = styled.p`
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: ${colors.gray[1]};
+  text-align: center;
+`;
+
+const CardBadge = styled.span`
+  align-self: center;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: ${transparentize(0.8, colors.accent)};
+  color: ${colors.primary};
+  font-size: 13px;
+  font-weight: 700;
+`;
+
+// Lien texte sous le bouton de fin de section, vers la brochure PDF.
+const BrochureLink = styled.a`
+  ${tapTarget}
+  display: table;
+  margin: 20px auto 0;
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: ${colors.primary};
+  text-decoration: none;
+  border-bottom: 2px solid ${transparentize(0.4, colors.accent)};
+
+  &:hover {
+    border-bottom-color: ${colors.accent};
+  }
+`;
+
+const ServiceCard = styled.article`
   background-color: white;
   border-radius: 64px;
   overflow: hidden;
-  box-shadow: 0 8px 24px ${transparentize(0.92, colors.primary)};
-  border: 1px solid ${colors.gray[5]};
+  box-shadow: ${shadows.card};
+  border: ${cardBorder};
+  position: relative;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+
+  /* Carte mise en avant (spectacle) : fond et bord orange léger. */
+  ${(props) =>
+    props.$featured &&
+    `
+    background-color: ${transparentize(0.94, colors.accent)};
+    border-color: ${transparentize(0.5, colors.accent)};
+  `}
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px ${transparentize(0.85, colors.primary)};
+    transform: ${cardLift};
+    box-shadow: ${shadows.cardHover};
   }
 
-  &:focus,
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px ${colors.shades.secondary[3]},
-      0 14px 32px ${transparentize(0.85, colors.primary)};
+  /* Sur téléphone, un rayon de 64 px mangerait les coins de la carte. */
+  @media (max-width: 599px) {
+    border-radius: 32px;
+  }
+
+  /* Le focus du bouton « En savoir plus » s'affiche sur toute la carte. */
+  &:has(:focus-visible) {
+    ${focusRing}
   }
 `;
 
@@ -59,10 +159,8 @@ const CardFooter = styled.button`
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  padding-top: 24px;
-  padding-bottom: 0;
-  padding-left: 0;
-  padding-right: 0;
+  /* Zone tactile de 44 px au moins ; le padding bas de la carte compense. */
+  padding: 24px 8px 12px;
   font-size: 14px;
   font-weight: 700;
   color: ${colors.primary};
@@ -70,7 +168,18 @@ const CardFooter = styled.button`
   border: none;
   cursor: pointer;
   font-family: inherit;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease-out;
+
+  /* Toute la carte est cliquable : la zone du bouton s'étend sur la carte. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
 
   &:hover {
     color: ${colors.shades.primary[1]};
@@ -82,8 +191,16 @@ const CardFooter = styled.button`
 
   span.arrow {
     display: inline-block;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease-out;
   }
+`;
+
+// Promesse sous le bouton de fin de section, comme dans le bloc méthode.
+const CtaNote = styled.p`
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: ${colors.gray[1]};
+  text-align: center;
 `;
 
 const ModalOverlay = styled.div`
@@ -136,7 +253,7 @@ const ModalCloseButton = styled.button`
   justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 48, 61, 0.15);
   z-index: 1;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease-out;
 
   &:hover {
     background-color: white;
@@ -216,7 +333,7 @@ const ModalLink = styled.a`
   font-size: 14px;
   text-decoration: none;
   border-bottom: 1px solid ${transparentize(0.7, colors.primary)};
-  transition: border-color 0.2s ease;
+  transition: border-color 0.15s ease-out;
 
   &:hover {
     border-bottom-color: ${colors.primary};
@@ -243,8 +360,12 @@ const ModalCtaPrimary = styled.a`
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
   white-space: nowrap;
+
+  &:active {
+    transform: scale(0.97);
+  }
 
   &:hover {
     background-color: ${colors.shades.primary[1]};
@@ -266,8 +387,12 @@ const ModalCtaSecondary = styled.a`
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out;
   white-space: nowrap;
+
+  &:active {
+    transform: scale(0.97);
+  }
 
   &:hover {
     border-color: ${colors.primary};
@@ -281,8 +406,9 @@ const Services = ({
   subtitle,
   text,
   cta,
+  ctaNote,
+  brochure,
   services,
-  bottomText,
   WrapperProps,
   ContainerProps,
   CaptionProps,
@@ -290,11 +416,8 @@ const Services = ({
   TextProps,
   GridProps,
   ServiceItemProps,
-  ServiceIconProps,
   ServiceTitleProps,
   ServiceTextProps,
-  ServiceDurationProps,
-  BottomTextProps,
   CtaProps,
 }) => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -329,50 +452,45 @@ const Services = ({
           {subtitle && <Subtitle>{subtitle}</Subtitle>}
           <Typography {...TextProps} dangerouslySetInnerHTML={text} />
         </Box>
-        <Box
-          display="flex"
-          flexWrap="wrap"
-          justifyContent="center"
-          style={{ gap: '32px' }}
-          mb={5}
-        >
+        <CardGrid>
           {services.map((service, key) => (
             <ServiceCard
               {...ServiceItemProps}
               key={key}
+              $featured={service.featured}
               className={`animate-fade-in-up animate-delay-${Math.min(key + 1, 5)}`}
-              width={{ _: '100%', md: 'calc(50% - 16px)', lg: 'calc(33.333% - 22px)' }}
-              onClick={() => openModal(key)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  openModal(key);
-                }
-              }}
             >
-              <ServiceImage
-                {...ServiceIconProps}
-                backgroundImage={`url(${service.icon})`}
-                backgroundSize="cover"
-                backgroundPosition="center"
-                backgroundRepeat="no-repeat"
-              />
-              <Box px="40px" pt="40px" pb="40px" display="flex" flexDirection="column" flex={1}>
+              <ServiceImage src={service.icon} alt={service.alt || ''} loading="lazy" />
+              <Box
+                px={{ _: '24px', md: '40px' }}
+                pt={{ _: '28px', md: '40px' }}
+                pb={{ _: '12px', md: '28px' }}
+                display="flex"
+                flexDirection="column"
+                flex={1}
+              >
+                {service.badge && <CardBadge>{service.badge}</CardBadge>}
                 <Typography {...ServiceTitleProps}>
                   {service.title}
                 </Typography>
+                {service.facts && (
+                  <CardFacts>
+                    {/* Chaque fait reste sur une ligne, seul le séparateur peut couper. */}
+                    {service.facts.split(' · ').map((fact, i) => (
+                      <React.Fragment key={fact}>
+                        {i > 0 && ' · '}
+                        <span style={{ whiteSpace: 'nowrap' }}>{fact}</span>
+                      </React.Fragment>
+                    ))}
+                  </CardFacts>
+                )}
                 <Typography
                   {...ServiceTextProps}
                   dangerouslySetInnerHTML={service.text}
                 />
                 <CardFooter
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openModal(key);
-                  }}
+                  onClick={() => openModal(key)}
                 >
                   En savoir plus
                   <span className="arrow">→</span>
@@ -380,27 +498,27 @@ const Services = ({
               </Box>
             </ServiceCard>
           ))}
-        </Box>
-        {bottomText && (
-          <Box {...BottomTextProps}>
-            <Typography variant="body1" color="gray.1">
-              {bottomText}
-            </Typography>
-          </Box>
-        )}
+        </CardGrid>
         {cta && (
           <Button
             {...CtaProps}
             {...cta}
             className="animate-fade-in-up"
-            onClick={() => {
-              if (cta.href && cta.href.includes('Catalogue-DECIDE')) {
-                track('brochure_download', { source: 'services_cta' });
-              }
-            }}
+            onClick={() => track('cta_calendly_click', { source: 'services_cta' })}
           >
             {cta.label}
           </Button>
+        )}
+        {ctaNote && <CtaNote>{ctaNote}</CtaNote>}
+        {brochure && (
+          <BrochureLink
+            href={brochure.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('brochure_download', { source: 'services_cta' })}
+          >
+            {brochure.label}
+          </BrochureLink>
         )}
       </Container>
 
@@ -416,7 +534,7 @@ const Services = ({
             </ModalCloseButton>
             <ModalImage
               src={openService.icon}
-              alt={openService.title}
+              alt={openService.alt || openService.title}
               objectPosition={openService.details && openService.details.imagePosition}
             />
             <ModalBody>
@@ -549,11 +667,6 @@ Services.propTypes = {
    */
   ServiceItemProps: PropTypes.object,
   /**
-   * Props of single service icon
-   * @See @pagerland/common/src/components/Img
-   */
-  ServiceIconProps: PropTypes.object,
-  /**
    * Props of single service title
    * @See @pagerland/common/src/components/Typography
    */
@@ -589,6 +702,7 @@ Services.propTypes = {
   /**
    * Cta button details
    */
+  ctaNote: PropTypes.string,
   cta: PropTypes.arrayOf(
     PropTypes.shape({
       label: PropTypes.node,
@@ -622,6 +736,8 @@ Services.defaultProps = {
   TextProps: {
     variant: 'body1',
     color: 'gray.1',
+    maxWidth: 720,
+    mx: 'auto',
     mb: 4,
   },
   GridProps: {
@@ -634,45 +750,22 @@ Services.defaultProps = {
     mb: 4,
     justifyItems: 'center',
   },
-  ServiceIconProps: {
-    width: '100%',
-    height: 320,
-  },
   ServiceTitleProps: {
     textAlign: 'center',
     as: 'h3',
     variant: 'h4',
-    mb: 2,
+    mb: 1,
     mt: 0,
     color: 'black',
-  },
-  ServiceDurationProps: {
-    textAlign: 'center',
-    variant: 'body2',
-    color: 'gray.1',
-    backgroundColor: 'gray.5',
-    borderRadius: '16px',
-    px: 3,
-    py: 1,
-    mb: 3,
-    display: 'inline-block',
-    mx: 'auto',
-    fontWeight: 'normal',
   },
   ServiceTextProps: {
     color: 'gray.1',
     textAlign: 'center',
     variant: 'body2',
   },
-  BottomTextProps: {
-    textAlign: 'center',
-    mt: 4,
-    mb: 3,
-  },
   CtaProps: {
     textAlign: 'center',
     mx: 'auto',
-    variant: 'primary',
     as: 'a',
   },
   ...data.services,

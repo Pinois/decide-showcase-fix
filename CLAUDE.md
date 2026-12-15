@@ -121,7 +121,7 @@ Définies dans `packages/themes/src/Startup/containers/` :
 | `Services` | ✅ `name="services"` | Renommé "Nos formations" dans la nav |
 | `Agenda` | ✅ `name="agenda"` | Section ajoutée récemment |
 | `About` | ✅ `name="about"` | Section "Accompagnements" + cartes harmonisées |
-| `Team` | ✅ `name="team"` | Photos `Decide 68/79/89.jpg` (Marion / Manon / Marie) |
+| `Team` | ✅ `name="team"` | Photos `Decide 68/79/89.jpg` (Marion / Marie / Manon) |
 | `FAQ` | ✅ `name="faq"` | |
 | `Contact` | ✅ `name="contact"` | |
 | `Footer` | ✅ | Refonte 4 colonnes (`d77e38b`) |
@@ -168,7 +168,7 @@ Events actuellement émis (suit l'évolution si tu ajoutes/retires) :
 
 | Event | Props | Émis depuis |
 |---|---|---|
-| `cta_calendly_click` | `{ source: 'navbar' \| 'hero' \| 'about_cta' \| 'contact_cta' }` | Navbar, Welcome, About, Contact |
+| `cta_calendly_click` | `{ source: 'navbar' \| 'hero' \| 'services_cta' \| 'about_cta' \| 'contact_cta' }` | Navbar, Welcome, Services (CTA devis), About, Contact |
 | `brochure_download` | `{ source: 'hero' \| 'services_cta' \| 'service_modal', formation? }` | Welcome, Services (CTA + modal) |
 | `contact_form_submit` | `{ status: 'success' \| 'error' }` | `data.jsx > mailer.onSubmit` |
 | `contact_copy` | `{ field: 'email' \| 'phone' }` | Footer (`handleCopy`) |
@@ -177,7 +177,7 @@ Events actuellement émis (suit l'évolution si tu ajoutes/retires) :
 | `faq_open` | `{ question: <texte> }` | FAQ (ouverture uniquement, pas fermeture) |
 | `partner_click` | `{ partner: <nom>, list: 'main' \| 'secondary' }` | Partners (chaque logo, les 2 lignes) |
 | `agenda_session_click` | `{ month, year }` | Agenda (CTA session) |
-| `mailto_click` | `{ source, address }` | Agenda (mailto Marie) |
+| `mailto_click` | `{ source: 'agenda' \| 'agenda_notify', address }` | Agenda (mailto Marie, et « Me prévenir des prochaines dates » quand aucune session n'est à venir) |
 
 **Règles** :
 - Pas de PII dans les props (pas d'email/nom utilisateur). Umami est cookieless, ne casse pas ça.
