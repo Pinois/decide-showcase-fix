@@ -75,6 +75,8 @@ import Article5 from './assets/articles/article-5.jpg';
 import Article52x from './assets/articles/article-5@2x.jpg';
 
 import MarionPhoto from './assets/Decide 68.jpg';
+// Recadrage sur le visage, pour le rond du bloc contact.
+import MarionVisage from './assets/Decide 68 visage.jpg';
 import MariePhoto from './assets/Decide 79.jpg';
 import ManonPhoto from './assets/Decide 89.jpg';
 
@@ -659,7 +661,7 @@ export default {
         name: 'Marion De Backer',
         label: 'Vous parlerez avec Marion',
         role: 'Co-fondatrice, éco-conseillère',
-        photo: MarionPhoto,
+        photo: MarionVisage,
       },
     },
     mailer: {

@@ -189,7 +189,7 @@ const Person = styled.div`
     flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: 50% 15%;
   }
 
   p {
